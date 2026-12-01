@@ -30,6 +30,20 @@ Evaluated on an **RTX 5060 Ti 16 GB (SM120a, TB3 PCIe Gen3 x4 eGPU)** running **
 - **Code (10 tasks):** **10/10** · `8,292 → 6,868` `<think>` tokens (**−17.2%**, 0 regressions)
 - **Instruction Following (10 tasks):** **10/10** (fixed `ho_i07` failure) · `6,175 → 1,575` `<think>` tokens (**−74.5%**)
 
+### Public Coding Benchmark: Full HumanEval (N=164, Execution-Graded)
+
+Paired evaluation on the complete 164-problem HumanEval suite (`temp=0`, `max_tokens=4096`, `enable_thinking=True`, `164/164` canonical solutions verified, `0` truncations, `0` eGPU faults) comparing stock Ignis (`fast`) vs Track B LoRA (`wsp`, `ep2@2.5`), using 10,000-replicate paired bootstrap and exact McNemar test ([`results/humaneval_paired_summary.json`](results/humaneval_paired_summary.json)):
+
+| Metric | Original (`fast`) | Track B LoRA (`wsp`) | Paired Delta (95% CI) |
+|---|---:|---:|---:|
+| **Pass@1** | **161/164 (98.17%)** | **159/164 (96.95%)** | **−1.22 pts** `[-3.66, +1.22]` (`McNemar p = 0.625`) |
+| **Completion Tokens** | 144,057 (`mean 878.4`, `p50 561.5`, `p95 2,333.4`) | 109,333 (`mean 666.7`, `p50 434.0`, `p95 2,184.9`) | **−24.10%** `[-30.93%, -17.09%]` |
+| **`<think>` Characters** | baseline | — | **−28.74%** `[-36.71%, -20.46%]` |
+| **Total Wall Time** | 1,664.0 s (`86.6 tok/s`) | 1,298.8 s (`84.2 tok/s`) | **−21.95% (`1.28×` faster)** `[-29.38%, -14.35%]` |
+| **Shorter / Truncated** | — / `0` | **125/164 (76.2%)** / `0` | — |
+
+Discordant split (`McNemar p = 0.625`): `158` both pass, `2` both fail (`HumanEval/47`, `HumanEval/145`), `1` `wsp`-only win (`HumanEval/32`), `3` `fast`-only wins (`HumanEval/86`, `HumanEval/116`, `HumanEval/132`; none truncated or under-thought).
+
 ---
 
 ## Architecture: Ignis Track B `<think>`-Only BF16 Side-Branch
@@ -71,6 +85,7 @@ Full raw numbers live in [`results/`](results/) and deep analysis in [`docs/FIND
 | **4** | ReLU receptor + dynamic `</think>` two-phase gate | Sign-fixed `wsp_v24_fixed_mid` hit **−33.2%** Suite B tokens (`0` forced closes, `1.32×` faster) and **+23.3%** DFlash2 accept on `4.8k think`. |
 | **5** | Strict unseen 30-task held-out + random control | **Honest negative result on 48-trace linear WSP:** `wsp_v24_fixed_mid` dropped to `28/30` (`ho_c02` code spiral) and `-6.59%` tokens — **beaten by random control** (`29/30`, `-13.88%`). Held deployment. |
 | **6a** | **Colab `<think>`-only Rank-4 LoRA → `.iwsp`** | **ALL §3 GATES PASSED:** 152 on-policy 3bpw pairs → 32-layer rank-4 LoRA (`KL=0.0105`). At `scale=2.5`: **`30/30`**, **`−39.14%` `<think>` tok**, **`1.59×` faster**, strictly beats `rand@2.5` (`−44.44%` tok, `1.75×`, `+6.67 pts`), 100% stock 65K/vision/DFlash2. |
+| **6b** | **HumanEval (`N=164`) public paired A/B** | **`159/164 (96.95%)`** vs `161/164 (98.17%)` (`McNemar p=0.625`), **`−24.10%` completion tokens** (`−28.74%` `<think>` chars), **`1.28×` faster**, shorter on `125/164`, `0` truncations. |
 
 ---
 
@@ -146,6 +161,7 @@ Unset `IGNIS_WSP_ADAPTER` (or set `IGNIS_WSP_ADAPTER=off`) at any time to revert
 │   ├── step4_two_phase_eval.py                      # Step 4 ReLU & two-phase ablation sweep
 │   ├── step5_validate.py                            # Step 5 unseen 30-task paired bootstrap + 65K + vision gate
 │   ├── step6a_collect_rollouts_ignis.py             # Step 6a fast local Ignis on-policy rollout collector
+│   ├── eval_humaneval.py                            # Step 6b paired HumanEval (N=164) runner + McNemar/bootstrap
 │   └── peft_to_iwsp.py                              # Standalone PEFT LoRA -> .iwsp + random control converter
 ├── artifacts/
 │   ├── daisyrose_heretic_v2_trackb_lora_ep2.iwsp    # Champion 5.77 MB BF16 adapter (32 layers, rank 4)
@@ -162,7 +178,10 @@ Unset `IGNIS_WSP_ADAPTER` (or set `IGNIS_WSP_ADAPTER=off`) at any time to revert
     ├── step5_wsp_v24_heldout30.json                 # Step 5 negative result (48-trace linear WSP)
     ├── step5_lora_ep2_s10_heldout30.json            # Step 6a ep2 @ scale=1.0
     ├── step5_lora_ep2_s25_heldout30.json            # Step 6a ep2 @ scale=2.5
-    └── step6a_final_verify.json                     # Final closure: bootstrap + rand@2.5 + 65K + vision + suites
+    ├── step6a_final_verify.json                     # Final closure: bootstrap + rand@2.5 + 65K + vision + suites
+    ├── humaneval_paired_summary.json                # Step 6b HumanEval (N=164) paired summary & CIs
+    ├── humaneval_fast.jsonl                         # Step 6b raw per-task baseline (fast) results
+    └── humaneval_wsp.jsonl                          # Step 6b raw per-task Track B LoRA (wsp) results
 ```
 
 ---

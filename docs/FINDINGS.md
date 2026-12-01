@@ -88,6 +88,39 @@ Because Ignis Track B's linear kernel (`IGNIS_WSP_RELU=0`, `GATES=1,1,1,1`, `PHA
 
 ---
 
+## Finding 4: Large-N Public Coding Validation (HumanEval, N=164)
+
+To verify behavior beyond our 30-task held-out suite on a standard execution-graded public coding benchmark, we ran paired A/B evaluation over all **164 HumanEval problems** using [`scripts/eval_humaneval.py`](../scripts/eval_humaneval.py) against live local Ignis (`fast` stock vs `wsp` `ep2@2.5`, greedy `temp=0`, `top_p=1.0`, `max_tokens=4096`, `enable_thinking=True`). All `164/164` canonical solutions were verified prior to running (`0` truncations, `0` eGPU faults). Raw per-problem logs and statistics live in [`../results/humaneval_paired_summary.json`](../results/humaneval_paired_summary.json), [`../results/humaneval_fast.jsonl`](../results/humaneval_fast.jsonl), and [`../results/humaneval_wsp.jsonl`](../results/humaneval_wsp.jsonl).
+
+| Metric | Original (`fast`) | Track B LoRA (`wsp`) | Paired Delta (95% Bootstrap CI) |
+|---|---:|---:|---:|
+| **Pass@1** | **161/164 (98.17%)** | **159/164 (96.95%)** | **−1.22 pts** `[-3.66, +1.22]` (`McNemar p = 0.625`) |
+| **Total Completion Tokens** | 144,057 | 109,333 | **−24.10%** `[-30.93%, -17.09%]` |
+| **Mean / p50 / p95 Tokens** | `878.4` / `561.5` / `2,333.4` | `666.7` / `434.0` / `2,184.9` | Shorter on **125/164 (76.2%)** |
+| **`<think>` Characters** | baseline | — | **−28.74%** `[-36.71%, -20.46%]` |
+| **Total Wall Time (Speed)** | `1,664.0 s` (`86.6 tok/s`) | `1,298.8 s` (`84.2 tok/s`) | **−21.95% (`1.28×` faster)** `[-29.38%, -14.35%]` |
+| **Truncated (`finish_reason=length`)** | `0` | `0` | — |
+
+### Discordant-Pair Audit (All 6 Non-Both-Pass Problems)
+
+Out of 164 problems, `158` passed on both and `6` had at least one failure:
+
+| Problem | Original (`fast`) | Track B LoRA (`wsp`) | Error Details |
+|---|---|---|---|
+| `HumanEval/32` | **FAIL** (`2,417 tok`) | **PASS** (`2,944 tok`) | `fast`: `TypeError: must be real number, not NoneType` |
+| `HumanEval/47` | **FAIL** (`2,220 tok`) | **FAIL** (`2,225 tok`) | Both: `AssertionError` |
+| `HumanEval/86` | **PASS** (`969 tok`) | **FAIL** (`1,057 tok`) | `wsp`: `TypeError: sequence item 0: expected str instance, list found` |
+| `HumanEval/116` | **PASS** (`2,109 tok`) | **FAIL** (`2,153 tok`) | `wsp`: `AssertionError` |
+| `HumanEval/132` | **PASS** (`2,214 tok`) | **FAIL** (`2,197 tok`) | `wsp`: `AssertionError` (`debug print assert`) |
+| `HumanEval/145` | **FAIL** (`496 tok`) | **FAIL** (`465 tok`) | Both: `AssertionError` |
+
+**Interpretation:**
+- **No premature thinking cutoff:** All three `wsp`-only misses used comparable or slightly *more* tokens than `fast` (`1,057 vs 969`, `2,153 vs 2,109`, `2,197 vs 2,214`) with zero length truncations.
+- **Accuracy parity:** The `1` vs `3` discordant split gives an exact McNemar `p = 0.625` (indistinguishable from greedy trajectory variance), whereas the token (`−24.10%`), `<think>` character (`−28.74%`), and wall-clock (`−21.95%`, `1.28×`) reductions have 95% CIs cleanly bounded away from zero.
+- **Scope boundary:** Harder long-horizon benchmarks (`GPQA-Diamond`, `MATH-500`, `IFEval`) remain outside this repository's scope and were not run here.
+
+---
+
 ## Hardware & Operational Notes
 
 - **Colab L4 (`22 GiB`) QLoRA training tricks** (baked into `notebooks/colab_train_trackb_lora.ipynb`):
