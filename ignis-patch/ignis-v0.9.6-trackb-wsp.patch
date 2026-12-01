@@ -1,0 +1,145 @@
+diff --git a/kernel/build.sh b/kernel/build.sh
+index 8173705..481f79c 100644
+--- a/kernel/build.sh
++++ b/kernel/build.sh
+@@ -67,7 +67,11 @@ cmake -S "$kernel" -B "$build_path" \
+ # IGNIS_KERNEL_BUILD_JOBS caps the parallel compile width. nvcc on the W4A4 /
+ # TMA translation units peaks well above 2 GB of RSS, so a small container or
+ # VM needs a lower width than its core count; unset means "all cores".
+-cmake --build "$build_path" --parallel ${IGNIS_KERNEL_BUILD_JOBS:+"$IGNIS_KERNEL_BUILD_JOBS"}
++if [ "$run_tests" = 1 ]; then
++    cmake --build "$build_path" --parallel ${IGNIS_KERNEL_BUILD_JOBS:+"$IGNIS_KERNEL_BUILD_JOBS"}
++else
++    cmake --build "$build_path" --target ignis_kernel ignis_vendor --parallel ${IGNIS_KERNEL_BUILD_JOBS:+"$IGNIS_KERNEL_BUILD_JOBS"}
++fi
+ 
+ if [ "$run_tests" = 1 ]; then
+     echo "[ignis-kernel] ctest (GPU: a skip is never green, ADR 0006)"
+diff --git a/kernel/src/model.cu b/kernel/src/model.cu
+index 21c11a1..238949b 100644
+--- a/kernel/src/model.cu
++++ b/kernel/src/model.cu
+@@ -29,6 +29,7 @@
+ #include "layer_internal.h"
+ #include "model_internal.h"
+ #include "trellis_body.h"
++#include "wsp_adapter.h"
+ 
+ #include "ignis_dflash2_topk.h"
+ 
+@@ -1971,6 +1972,7 @@ extern "C" int32_t ignis_model_load(const struct ignis_bound_tensor *tensors, ui
+       if (ignis_trellis_workspace_init(&model->trellis_workspace, model->stream) != 0) {
+         throw std::runtime_error(ignis_trellis_last_error());
+       }
++      ignis::wsp::load_from_env(*model);
+     } catch (const std::exception &e) {
+       set_error(std::string("ignis_model_load: trellis workspace allocation failed: ") + e.what());
+       cudaStreamDestroy(model->stream);
+diff --git a/kernel/src/model_internal.h b/kernel/src/model_internal.h
+index 158ea4d..d197575 100644
+--- a/kernel/src/model_internal.h
++++ b/kernel/src/model_internal.h
+@@ -30,11 +30,23 @@
+ //
+ // Both kinds of layer end the same way after their token mixer: the output
+ // projection's residual add and the MLP (`ignis::trellis_body::output_and_mlp`).
++// Track B BF16 low-rank WSP side-branch attached to a layer's trellis mlp.down.
++// rank == 0 means disabled (bit-identical stock fast path, zero allocation).
++struct WspAdapterLayer {
++  const void *u_bf16 = nullptr;     // [rank, inter] BF16 (row-major, 16B aligned)
++  const void *v_bf16 = nullptr;     // [rank, hidden] BF16 (row-major, 16B aligned)
++  float scales[4] = {0.0F, 0.0F, 0.0F, 0.0F};
++  uint32_t rank = 0;
++  uint32_t inter = 0;
++  uint32_t hidden = 0;
++};
++
+ struct TrellisTail {
+   ignis_trellis_weight output;
+   ignis_trellis_weight gate_proj;
+   ignis_trellis_weight up_proj;
+   ignis_trellis_weight down;
++  WspAdapterLayer wsp{};
+ };
+ 
+ struct GqaTrellisWeights {
+@@ -475,6 +487,18 @@ struct ignis_model {
+   // leaves its counters zero. Null on the NVFP4 body.
+   std::unique_ptr<ninfer::DeviceBuffer> trellis_workspace_buffer;
+   ignis_trellis_workspace trellis_workspace{};
++  // Track B WSP BF16 low-rank side-branch buffers (null when IGNIS_WSP_ADAPTER unset).
++  std::unique_ptr<ninfer::DeviceBuffer> wsp_weights_buffer;
++  std::unique_ptr<ninfer::DeviceBuffer> wsp_proj_buffer;
++  std::unique_ptr<ninfer::DeviceBuffer> wsp_gate_buffer;
++  uint32_t wsp_proj_capacity = 0;
++  bool wsp_relu_mode = false;
++  bool wsp_two_phase = false;
++  bool wsp_log_phase = false;
++  float wsp_phase1_gates[4] = {1.0F, 1.0F, 1.0F, 0.0F};
++  float wsp_phase2_gates[4] = {0.0F, 0.0F, 0.0F, 1.0F};
++  int32_t wsp_last_phase = -1;
++  uint64_t wsp_phase_switches = 0;
+   uint64_t vram_bytes = 0;
+   // ADR 0062: what of the bound tensors lives in mapped host memory.
+   uint64_t host_mapped_bytes = 0;
+diff --git a/kernel/src/step.cu b/kernel/src/step.cu
+index 2a1c638..72c8667 100644
+--- a/kernel/src/step.cu
++++ b/kernel/src/step.cu
+@@ -12,6 +12,7 @@
+ 
+ #include "attention_readout.h"
+ #include "dflash2_drafter.h"
++#include "wsp_adapter.h"
+ #include "ignis_gdn_layer.h"
+ #include "ignis_gqa_layer.h"
+ #include "ignis_gqa_workspace.h"
+@@ -1520,6 +1521,7 @@ extern "C" int32_t ignis_program_prefill(struct ignis_model *model,
+   if (!dflash2_matches_load(model, pool, "ignis_program_prefill")) {
+     return -1;
+   }
++  ignis::wsp::sync_phase(*model, sampling != nullptr && sampling->reasoning_close_id >= 0);
+   if (seq->position != start_position) {
+     set_error("ignis_program_prefill: start_position does not match the sequence frontier");
+     return -1;
+@@ -2327,6 +2329,18 @@ extern "C" int32_t ignis_program_decode(struct ignis_model *model,
+       return -1;
+     }
+   }
++  // ponytail: shared 4-float phase gate assumes concurrent lanes share reasoning phase;
++  // upgrade to per-lane [decode_lanes, 4] gate table if multi-tenant mixed-phase batching is needed.
++  if (model->wsp_two_phase) {
++    bool any_in_reasoning = false;
++    for (uint64_t i = 0; i < batch_size; ++i) {
++      if (sampling[i].reasoning_close_id >= 0) {
++        any_in_reasoning = true;
++        break;
++      }
++    }
++    ignis::wsp::sync_phase(*model, any_in_reasoning);
++  }
+   // P5-04 (GitHub #153, ADR 0016): NULL means today's round; a window must
+   // be the load's own, never padded to it.
+   if (options != nullptr) {
+diff --git a/kernel/src/trellis_body.cu b/kernel/src/trellis_body.cu
+index b78e062..f5350f7 100644
+--- a/kernel/src/trellis_body.cu
++++ b/kernel/src/trellis_body.cu
+@@ -4,6 +4,7 @@
+ #include "trellis_body.h"
+ 
+ #include "model_internal.h"
++#include "wsp_adapter.h"
+ 
+ #include "ninfer/ops/linear.h"
+ #include "ninfer/ops/rmsnorm.h"
+@@ -99,6 +100,9 @@ void output_and_mlp(const ignis_model &model, const TrellisTail &tail, const nin
+   ninfer::ops::rmsnorm(residual, post_norm, model.rms_norm_eps, /*unit_offset=*/true, post, stream);
+   swiglu(model, tail.gate_proj, tail.up_proj, post, fused, stream);
+   linear(model, tail.down, fused, residual.data, hidden, IGNIS_TRELLIS_ADD, stream);
++  if (tail.wsp.rank > 0) {
++    ignis::wsp::apply(model, tail.wsp, fused, residual, stream);
++  }
+ }
+ 
+ void output_head(const ignis_model &model, const ninfer::Tensor &normalized, ninfer::Tensor &logits,

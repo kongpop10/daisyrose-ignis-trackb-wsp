@@ -1,0 +1,143 @@
+{
+  "model_id": "kelsey1337/DaisyRose-27B-Heretic-v2",
+  "target_layers": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    62
+  ],
+  "pairs": 152,
+  "history": [
+    {
+      "epoch": 1,
+      "step": 5,
+      "lr": 4.96e-05,
+      "loss": 0.7524,
+      "dpo_margin": 0.097,
+      "mean_abs_kl_tok": 0.0015,
+      "grad_norm": 0.598
+    },
+    {
+      "epoch": 1,
+      "step": 10,
+      "lr": 4.57e-05,
+      "loss": 0.7497,
+      "dpo_margin": 0.13,
+      "mean_abs_kl_tok": 0.0018,
+      "grad_norm": 1.051
+    },
+    {
+      "epoch": 1,
+      "step": 15,
+      "lr": 3.82e-05,
+      "loss": 0.7333,
+      "dpo_margin": 0.507,
+      "mean_abs_kl_tok": 0.002,
+      "grad_norm": 1.281
+    },
+    {
+      "epoch": 1,
+      "step": 19,
+      "lr": 3.05e-05,
+      "loss": 0.7131,
+      "dpo_margin": 0.995,
+      "mean_abs_kl_tok": 0.0028,
+      "grad_norm": 1.398
+    },
+    {
+      "epoch": 2,
+      "step": 20,
+      "lr": 2.85e-05,
+      "loss": 0.5573,
+      "dpo_margin": 5.231,
+      "mean_abs_kl_tok": 0.0054,
+      "grad_norm": 1.407
+    },
+    {
+      "epoch": 2,
+      "step": 25,
+      "lr": 1.87e-05,
+      "loss": 0.5405,
+      "dpo_margin": 5.878,
+      "mean_abs_kl_tok": 0.0096,
+      "grad_norm": 1.949
+    },
+    {
+      "epoch": 2,
+      "step": 30,
+      "lr": 1.06e-05,
+      "loss": 0.5516,
+      "dpo_margin": 5.572,
+      "mean_abs_kl_tok": 0.0089,
+      "grad_norm": 1.414
+    },
+    {
+      "epoch": 2,
+      "step": 35,
+      "lr": 5.8e-06,
+      "loss": 0.5297,
+      "dpo_margin": 6.709,
+      "mean_abs_kl_tok": 0.0101,
+      "grad_norm": 1.888
+    },
+    {
+      "epoch": 2,
+      "step": 38,
+      "lr": 5e-06,
+      "loss": 0.5083,
+      "dpo_margin": 7.587,
+      "mean_abs_kl_tok": 0.0105,
+      "grad_norm": 1.455
+    }
+  ],
+  "exports": {
+    "epoch_1": {
+      "layers": 32,
+      "rank": 4,
+      "scale": 2.0,
+      "bytes": 5767832,
+      "rand_bytes": 5767832,
+      "mean_delta_fro": 0.0604,
+      "max_delta_fro": 0.0675,
+      "roundtrip_max_err": 3.4924596548080444e-10
+    },
+    "epoch_2": {
+      "layers": 32,
+      "rank": 4,
+      "scale": 2.0,
+      "bytes": 5767832,
+      "rand_bytes": 5767832,
+      "mean_delta_fro": 0.0807,
+      "max_delta_fro": 0.0903,
+      "roundtrip_max_err": 5.820766091346741e-10
+    }
+  }
+}

@@ -1,0 +1,1200 @@
+{
+  "timestamp": "2026-12-01T09:03:37+0700",
+  "runs": {
+    "heretic_v2_lanes2": {
+      "artifact": "/home/kongpop/AI/work/daisyrose-ignis/daisyrose-heretic-v2-trellis-3bpw.ninfer",
+      "lanes": 2,
+      "loop_guard": "rewind",
+      "suite_a": {
+        "passed": 8,
+        "total": 8,
+        "mean_think_tokens": 123.1,
+        "total_think_tokens": 985,
+        "total_wall_s": 13.72,
+        "forced_count": 0,
+        "cases": [
+          {
+            "case": "arithmetic",
+            "pass": true,
+            "think_tokens": 82,
+            "answer_tokens": 2,
+            "completion_tokens": 87,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.207,
+            "answer_preview": "81"
+          },
+          {
+            "case": "logic",
+            "pass": true,
+            "think_tokens": 47,
+            "answer_tokens": 1,
+            "completion_tokens": 51,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 0.841,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "constraint",
+            "pass": true,
+            "think_tokens": 201,
+            "answer_tokens": 5,
+            "completion_tokens": 209,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.888,
+            "answer_preview": "blue, cyan, pink"
+          },
+          {
+            "case": "extraction",
+            "pass": true,
+            "think_tokens": 129,
+            "answer_tokens": 28,
+            "completion_tokens": 160,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.009,
+            "answer_preview": "{\"name\":\"Mira Chen\",\"date\":\"2025-04-17\",\"amount\":42.50}"
+          },
+          {
+            "case": "coding",
+            "pass": true,
+            "think_tokens": 100,
+            "answer_tokens": 7,
+            "completion_tokens": 110,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.272,
+            "answer_preview": "[3,2,1]"
+          },
+          {
+            "case": "agent_tool",
+            "pass": true,
+            "think_tokens": 108,
+            "answer_tokens": 1,
+            "completion_tokens": 112,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.391,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "reasoning",
+            "pass": true,
+            "think_tokens": 57,
+            "answer_tokens": 5,
+            "completion_tokens": 65,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.15,
+            "answer_preview": "01:20"
+          },
+          {
+            "case": "data",
+            "pass": true,
+            "think_tokens": 261,
+            "answer_tokens": 18,
+            "completion_tokens": 282,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.966,
+            "answer_preview": "[\n  \"B\",\n  \"D\",\n  \"C\"\n]"
+          }
+        ]
+      },
+      "budget_sweep": {
+        "32768": {
+          "passed": 9,
+          "total": 10,
+          "mean_think_tokens": 2197.4,
+          "total_think_tokens": 21974,
+          "total_wall_s": 184.45,
+          "forced_count": 3,
+          "cases": [
+            {
+              "case": "math_mod",
+              "pass": true,
+              "think_tokens": 383,
+              "answer_tokens": 2,
+              "completion_tokens": 388,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 3.61,
+              "answer_preview": "49"
+            },
+            {
+              "case": "math_combo",
+              "pass": true,
+              "think_tokens": 418,
+              "answer_tokens": 3,
+              "completion_tokens": 424,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 3.969,
+              "answer_preview": "401"
+            },
+            {
+              "case": "math_dioph",
+              "pass": true,
+              "think_tokens": 715,
+              "answer_tokens": 2,
+              "completion_tokens": 720,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 7.667,
+              "answer_preview": "15"
+            },
+            {
+              "case": "math_grid",
+              "pass": true,
+              "think_tokens": 205,
+              "answer_tokens": 3,
+              "completion_tokens": 211,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 2.099,
+              "answer_preview": "262"
+            },
+            {
+              "case": "code_edit_dist",
+              "pass": true,
+              "think_tokens": 6178,
+              "answer_tokens": 1,
+              "completion_tokens": 6183,
+              "forced_at": 6152,
+              "finish_reason": "stop",
+              "wall_s": 51.344,
+              "answer_preview": "6"
+            },
+            {
+              "case": "code_graph",
+              "pass": true,
+              "think_tokens": 315,
+              "answer_tokens": 1,
+              "completion_tokens": 319,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 2.702,
+              "answer_preview": "9"
+            },
+            {
+              "case": "code_trace",
+              "pass": true,
+              "think_tokens": 359,
+              "answer_tokens": 1,
+              "completion_tokens": 363,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 3.218,
+              "answer_preview": "7"
+            },
+            {
+              "case": "if_json_words",
+              "pass": false,
+              "think_tokens": 6177,
+              "answer_tokens": 21,
+              "completion_tokens": 6201,
+              "forced_at": 6150,
+              "finish_reason": "stop",
+              "wall_s": 46.735,
+              "answer_preview": "{\"words\":[\"sable\",\"sable\",\"sable\",\"sable\"],\"total_chars\":20}"
+            },
+            {
+              "case": "if_bullets",
+              "pass": true,
+              "think_tokens": 333,
+              "answer_tokens": 35,
+              "completion_tokens": 371,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 4.426,
+              "answer_preview": "- It synchronizes sequence numbers before data transfer begins safely.\n- It confirms both sides can send and receive reliably.\n- It establishes a shared state t"
+            },
+            {
+              "case": "agent_debug",
+              "pass": true,
+              "think_tokens": 6891,
+              "answer_tokens": 25,
+              "completion_tokens": 6919,
+              "forced_at": 6864,
+              "finish_reason": "stop",
+              "wall_s": 58.68,
+              "answer_preview": "{\n  \"bug_file\": \"cache.py\",\n  \"cause_code\": \"CLOCK_MISMATCH\"\n}"
+            }
+          ]
+        },
+        "2048": {
+          "passed": 8,
+          "total": 10,
+          "mean_think_tokens": 967.7,
+          "total_think_tokens": 9677,
+          "total_wall_s": 94.56,
+          "forced_count": 3,
+          "cases": [
+            {
+              "case": "math_mod",
+              "pass": true,
+              "think_tokens": 383,
+              "answer_tokens": 2,
+              "completion_tokens": 388,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 3.64,
+              "answer_preview": "49"
+            },
+            {
+              "case": "math_combo",
+              "pass": true,
+              "think_tokens": 418,
+              "answer_tokens": 3,
+              "completion_tokens": 424,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 4.003,
+              "answer_preview": "401"
+            },
+            {
+              "case": "math_dioph",
+              "pass": true,
+              "think_tokens": 715,
+              "answer_tokens": 2,
+              "completion_tokens": 720,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 7.722,
+              "answer_preview": "15"
+            },
+            {
+              "case": "math_grid",
+              "pass": true,
+              "think_tokens": 205,
+              "answer_tokens": 3,
+              "completion_tokens": 211,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 2.102,
+              "answer_preview": "262"
+            },
+            {
+              "case": "code_edit_dist",
+              "pass": false,
+              "think_tokens": 2083,
+              "answer_tokens": 1,
+              "completion_tokens": 2087,
+              "forced_at": 2056,
+              "finish_reason": "stop",
+              "wall_s": 15.547,
+              "answer_preview": "7"
+            },
+            {
+              "case": "code_graph",
+              "pass": true,
+              "think_tokens": 315,
+              "answer_tokens": 1,
+              "completion_tokens": 319,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 2.704,
+              "answer_preview": "9"
+            },
+            {
+              "case": "code_trace",
+              "pass": true,
+              "think_tokens": 359,
+              "answer_tokens": 1,
+              "completion_tokens": 363,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 3.23,
+              "answer_preview": "7"
+            },
+            {
+              "case": "if_json_words",
+              "pass": false,
+              "think_tokens": 2076,
+              "answer_tokens": 21,
+              "completion_tokens": 2100,
+              "forced_at": 2049,
+              "finish_reason": "stop",
+              "wall_s": 21.29,
+              "answer_preview": "{\"words\":[\"sable\",\"sable\",\"sable\",\"sable\"],\"total_chars\":20}"
+            },
+            {
+              "case": "if_bullets",
+              "pass": true,
+              "think_tokens": 333,
+              "answer_tokens": 35,
+              "completion_tokens": 371,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 4.425,
+              "answer_preview": "- It synchronizes sequence numbers before data transfer begins safely.\n- It confirms both sides can send and receive reliably.\n- It establishes a shared state t"
+            },
+            {
+              "case": "agent_debug",
+              "pass": true,
+              "think_tokens": 2790,
+              "answer_tokens": 25,
+              "completion_tokens": 2818,
+              "forced_at": 2763,
+              "finish_reason": "stop",
+              "wall_s": 29.898,
+              "answer_preview": "{\n  \"bug_file\": \"cache.py\",\n  \"cause_code\": \"CLOCK_MISMATCH\"\n}"
+            }
+          ]
+        },
+        "1024": {
+          "passed": 8,
+          "total": 10,
+          "mean_think_tokens": 589.7,
+          "total_think_tokens": 5897,
+          "total_wall_s": 63.3,
+          "forced_count": 3,
+          "cases": [
+            {
+              "case": "math_mod",
+              "pass": true,
+              "think_tokens": 383,
+              "answer_tokens": 2,
+              "completion_tokens": 388,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 3.654,
+              "answer_preview": "49"
+            },
+            {
+              "case": "math_combo",
+              "pass": true,
+              "think_tokens": 418,
+              "answer_tokens": 3,
+              "completion_tokens": 424,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 3.99,
+              "answer_preview": "401"
+            },
+            {
+              "case": "math_dioph",
+              "pass": true,
+              "think_tokens": 715,
+              "answer_tokens": 2,
+              "completion_tokens": 720,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 7.74,
+              "answer_preview": "15"
+            },
+            {
+              "case": "math_grid",
+              "pass": true,
+              "think_tokens": 205,
+              "answer_tokens": 3,
+              "completion_tokens": 211,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 2.104,
+              "answer_preview": "262"
+            },
+            {
+              "case": "code_edit_dist",
+              "pass": false,
+              "think_tokens": 1057,
+              "answer_tokens": 1,
+              "completion_tokens": 1061,
+              "forced_at": 1030,
+              "finish_reason": "stop",
+              "wall_s": 9.225,
+              "answer_preview": "5"
+            },
+            {
+              "case": "code_graph",
+              "pass": true,
+              "think_tokens": 315,
+              "answer_tokens": 1,
+              "completion_tokens": 319,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 2.704,
+              "answer_preview": "9"
+            },
+            {
+              "case": "code_trace",
+              "pass": true,
+              "think_tokens": 359,
+              "answer_tokens": 1,
+              "completion_tokens": 363,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 3.222,
+              "answer_preview": "7"
+            },
+            {
+              "case": "if_json_words",
+              "pass": false,
+              "think_tokens": 1059,
+              "answer_tokens": 21,
+              "completion_tokens": 1083,
+              "forced_at": 1032,
+              "finish_reason": "stop",
+              "wall_s": 12.88,
+              "answer_preview": "{\"words\":[\"sable\",\"sable\",\"sable\",\"sable\"],\"total_chars\":20}"
+            },
+            {
+              "case": "if_bullets",
+              "pass": true,
+              "think_tokens": 333,
+              "answer_tokens": 35,
+              "completion_tokens": 371,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 4.448,
+              "answer_preview": "- It synchronizes sequence numbers before data transfer begins safely.\n- It confirms both sides can send and receive reliably.\n- It establishes a shared state t"
+            },
+            {
+              "case": "agent_debug",
+              "pass": true,
+              "think_tokens": 1053,
+              "answer_tokens": 25,
+              "completion_tokens": 1081,
+              "forced_at": 1026,
+              "finish_reason": "stop",
+              "wall_s": 13.335,
+              "answer_preview": "{\n  \"bug_file\": \"cache.py\",\n  \"cause_code\": \"CLOCK_MISMATCH\"\n}"
+            }
+          ]
+        },
+        "512": {
+          "passed": 8,
+          "total": 10,
+          "mean_think_tokens": 418.6,
+          "total_think_tokens": 4186,
+          "total_wall_s": 48.59,
+          "forced_count": 4,
+          "cases": [
+            {
+              "case": "math_mod",
+              "pass": true,
+              "think_tokens": 383,
+              "answer_tokens": 2,
+              "completion_tokens": 388,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 3.648,
+              "answer_preview": "49"
+            },
+            {
+              "case": "math_combo",
+              "pass": true,
+              "think_tokens": 418,
+              "answer_tokens": 3,
+              "completion_tokens": 424,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 4.017,
+              "answer_preview": "401"
+            },
+            {
+              "case": "math_dioph",
+              "pass": true,
+              "think_tokens": 543,
+              "answer_tokens": 2,
+              "completion_tokens": 548,
+              "forced_at": 516,
+              "finish_reason": "stop",
+              "wall_s": 6.99,
+              "answer_preview": "15"
+            },
+            {
+              "case": "math_grid",
+              "pass": true,
+              "think_tokens": 205,
+              "answer_tokens": 3,
+              "completion_tokens": 211,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 2.108,
+              "answer_preview": "262"
+            },
+            {
+              "case": "code_edit_dist",
+              "pass": false,
+              "think_tokens": 546,
+              "answer_tokens": 2,
+              "completion_tokens": 551,
+              "forced_at": 519,
+              "finish_reason": "stop",
+              "wall_s": 5.949,
+              "answer_preview": "10"
+            },
+            {
+              "case": "code_graph",
+              "pass": true,
+              "think_tokens": 315,
+              "answer_tokens": 1,
+              "completion_tokens": 319,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 2.71,
+              "answer_preview": "9"
+            },
+            {
+              "case": "code_trace",
+              "pass": true,
+              "think_tokens": 359,
+              "answer_tokens": 1,
+              "completion_tokens": 363,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 3.23,
+              "answer_preview": "7"
+            },
+            {
+              "case": "if_json_words",
+              "pass": false,
+              "think_tokens": 543,
+              "answer_tokens": 21,
+              "completion_tokens": 567,
+              "forced_at": 516,
+              "finish_reason": "stop",
+              "wall_s": 7.223,
+              "answer_preview": "{\"words\":[\"sable\",\"sable\",\"sable\",\"sable\"],\"total_chars\":20}"
+            },
+            {
+              "case": "if_bullets",
+              "pass": true,
+              "think_tokens": 333,
+              "answer_tokens": 35,
+              "completion_tokens": 371,
+              "forced_at": null,
+              "finish_reason": "stop",
+              "wall_s": 4.441,
+              "answer_preview": "- It synchronizes sequence numbers before data transfer begins safely.\n- It confirms both sides can send and receive reliably.\n- It establishes a shared state t"
+            },
+            {
+              "case": "agent_debug",
+              "pass": true,
+              "think_tokens": 541,
+              "answer_tokens": 25,
+              "completion_tokens": 569,
+              "forced_at": 514,
+              "finish_reason": "stop",
+              "wall_s": 8.279,
+              "answer_preview": "{\n  \"bug_file\": \"cache.py\",\n  \"cause_code\": \"CLOCK_MISMATCH\"\n}"
+            }
+          ]
+        }
+      },
+      "speed": {
+        "p48_nothink": {
+          "ttft_s": 5.219,
+          "wall_s": 6.574,
+          "prefill_tok_s": 926.28,
+          "decode_tok_s": 145.38,
+          "think_tokens": 0,
+          "answer_tokens": 198,
+          "usage": {
+            "prompt_tokens": 4834,
+            "completion_tokens": 198,
+            "total_tokens": 5032,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "p48_think": {
+          "ttft_s": 5.207,
+          "wall_s": 6.312,
+          "prefill_tok_s": 936.01,
+          "decode_tok_s": 110.41,
+          "think_tokens": 81,
+          "answer_tokens": 39,
+          "usage": {
+            "prompt_tokens": 4874,
+            "completion_tokens": 123,
+            "total_tokens": 4997,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "p65k_cold": {
+          "ttft_s": 73.333,
+          "wall_s": 77.606,
+          "prefill_tok_s": 890.9,
+          "decode_tok_s": 59.68,
+          "usage": {
+            "prompt_tokens": 65332,
+            "completion_tokens": 256,
+            "total_tokens": 65588,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "length"
+        },
+        "p65k_warm": {
+          "ttft_s": 0.598,
+          "wall_s": 5.778,
+          "prefill_tok_s": 113.7,
+          "decode_tok_s": 49.23,
+          "usage": {
+            "prompt_tokens": 65348,
+            "completion_tokens": 256,
+            "total_tokens": 65604,
+            "prompt_tokens_details": {
+              "cached_tokens": 65280
+            }
+          },
+          "finish_reason": "length"
+        }
+      },
+      "vram_plan": {
+        "adapted": "",
+        "allocated_at_load_bytes": 15356255404,
+        "budget_bytes": 15356329984,
+        "cuda_context_bytes": 452595712,
+        "decode_graph_bytes": 20621336,
+        "drafter_round_bytes": 44673544,
+        "free_at_start_bytes": 16614621184,
+        "headroom_bytes": 1258291200,
+        "hq_residual_window_bytes": 71303296,
+        "kv_page_count": 4865,
+        "kv_pool_bytes": 2869526528,
+        "kv_pool_pages": 4865,
+        "kv_pool_policy": "resident",
+        "kv_pool_tokens": 311360,
+        "lane_state_bytes": 393760768,
+        "media_embedding_bytes": 0,
+        "mode": "derived",
+        "oversubscribed": false,
+        "process_held_bytes": 0,
+        "residual_bytes": 124474800,
+        "retained_device_slots": 0,
+        "retained_host_bytes": 930128896,
+        "retained_host_slots": 4,
+        "retained_slots_bytes": 0,
+        "sampling_bytes": 1156768,
+        "total_bytes": 15356255404,
+        "trellis_workspace_bytes": 36225280,
+        "verify_round_bytes": 38034872,
+        "vision_residency": "host",
+        "weights_bytes": 10907958020,
+        "workspace_bytes": 395924480
+      },
+      "kv_pool": {
+        "budget_bytes": 2869493760,
+        "bytes_per_token": 9216,
+        "kv_format": "hq-e8-2b",
+        "max_context_tokens": 262144,
+        "page_count": 4865,
+        "pool_bytes": 2869493760,
+        "rope_scaling": "none",
+        "token_capacity": 311360,
+        "vision_max_tokens": 4096,
+        "vision_reserved_bytes": 25600
+      },
+      "vram_loaded": {
+        "allocated_at_load_bytes": 15356255404,
+        "free_after_load_bytes": 1652359168,
+        "free_memory_delta_bytes": 14962262016
+      },
+      "spec_summary": {
+        "requests": 52,
+        "spec_accepted": 34043,
+        "spec_drafted": 50774,
+        "spec_rounds": 7256,
+        "accept_per_round": 4.692,
+        "accept_rate": 0.6705,
+        "mean_itl_ms": 9.37
+      },
+      "loop_guard_events": [
+        {
+          "event": "ignis.loop_guard.too_little_kept",
+          "attrs": {
+            "at_chars": 5534,
+            "cut_chars": 1,
+            "engine_request": 16,
+            "kept_chars": 0,
+            "ratio": 0.116,
+            "raw_ratio": 0.116,
+            "request": 16,
+            "window_start_chars": 4534
+          }
+        },
+        {
+          "event": "ignis.loop_guard.rewound",
+          "attrs": {
+            "at_chars": 4554,
+            "attempt": 1,
+            "cancelled": 18,
+            "closed": false,
+            "continuation": 19,
+            "cut_chars": 2010,
+            "held_back": false,
+            "ratio": 0.135,
+            "raw_ratio": 0.135,
+            "request": 18,
+            "rewound_chars": 2544,
+            "rewound_tokens": 678,
+            "struck_chars": 2544,
+            "window_start_chars": 3554
+          }
+        },
+        {
+          "event": "ignis.loop_guard.too_little_kept",
+          "attrs": {
+            "at_chars": 5534,
+            "cut_chars": 1,
+            "engine_request": 27,
+            "kept_chars": 0,
+            "ratio": 0.116,
+            "raw_ratio": 0.116,
+            "request": 27,
+            "window_start_chars": 4534
+          }
+        },
+        {
+          "event": "ignis.loop_guard.rewound",
+          "attrs": {
+            "at_chars": 4554,
+            "attempt": 1,
+            "cancelled": 29,
+            "closed": false,
+            "continuation": 30,
+            "cut_chars": 2010,
+            "held_back": false,
+            "ratio": 0.135,
+            "raw_ratio": 0.135,
+            "request": 29,
+            "rewound_chars": 2544,
+            "rewound_tokens": 678,
+            "struck_chars": 2544,
+            "window_start_chars": 3554
+          }
+        }
+      ]
+    },
+    "heretic_v2_lanes1": {
+      "artifact": "/home/kongpop/AI/work/daisyrose-ignis/daisyrose-heretic-v2-trellis-3bpw.ninfer",
+      "lanes": 1,
+      "loop_guard": "rewind",
+      "speed": {
+        "p48_nothink": {
+          "ttft_s": 5.185,
+          "wall_s": 6.536,
+          "prefill_tok_s": 932.32,
+          "decode_tok_s": 145.79,
+          "think_tokens": 0,
+          "answer_tokens": 198,
+          "usage": {
+            "prompt_tokens": 4834,
+            "completion_tokens": 198,
+            "total_tokens": 5032,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "p48_think": {
+          "ttft_s": 5.191,
+          "wall_s": 6.292,
+          "prefill_tok_s": 938.9,
+          "decode_tok_s": 110.85,
+          "think_tokens": 81,
+          "answer_tokens": 39,
+          "usage": {
+            "prompt_tokens": 4874,
+            "completion_tokens": 123,
+            "total_tokens": 4997,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        }
+      },
+      "vram_plan": {
+        "adapted": "",
+        "allocated_at_load_bytes": 15356022472,
+        "budget_bytes": 15356329984,
+        "cuda_context_bytes": 452595712,
+        "decode_graph_bytes": 10311180,
+        "drafter_round_bytes": 39114244,
+        "free_at_start_bytes": 16614621184,
+        "headroom_bytes": 1258291200,
+        "hq_residual_window_bytes": 35651648,
+        "kv_page_count": 5319,
+        "kv_pool_bytes": 3137290240,
+        "kv_pool_pages": 5319,
+        "kv_pool_policy": "resident",
+        "kv_pool_tokens": 340416,
+        "lane_state_bytes": 196880384,
+        "media_embedding_bytes": 0,
+        "mode": "derived",
+        "oversubscribed": false,
+        "process_held_bytes": 0,
+        "residual_bytes": 124474800,
+        "retained_device_slots": 0,
+        "retained_host_bytes": 465064448,
+        "retained_host_slots": 2,
+        "retained_slots_bytes": 0,
+        "sampling_bytes": 579048,
+        "total_bytes": 15356022472,
+        "trellis_workspace_bytes": 36225280,
+        "verify_round_bytes": 19017436,
+        "vision_residency": "host",
+        "weights_bytes": 10907958020,
+        "workspace_bytes": 395924480
+      },
+      "kv_pool": {
+        "budget_bytes": 3137273856,
+        "bytes_per_token": 9216,
+        "kv_format": "hq-e8-2b",
+        "max_context_tokens": 262144,
+        "page_count": 5319,
+        "pool_bytes": 3137273856,
+        "rope_scaling": "none",
+        "token_capacity": 340416,
+        "vision_max_tokens": 4096,
+        "vision_reserved_bytes": 25600
+      },
+      "vram_loaded": {
+        "allocated_at_load_bytes": 15356022472,
+        "free_after_load_bytes": 1664942080,
+        "free_memory_delta_bytes": 14949679104
+      },
+      "spec_summary": {
+        "requests": 2,
+        "spec_accepted": 272,
+        "spec_drafted": 357,
+        "spec_rounds": 51,
+        "accept_per_round": 5.333,
+        "accept_rate": 0.7619,
+        "mean_itl_ms": 7.94
+      }
+    },
+    "stock_lanes2": {
+      "artifact": "/home/kongpop/AI/work/daisyrose-ignis/daisyrose-trellis-3bpw.ninfer",
+      "lanes": 2,
+      "loop_guard": "rewind",
+      "suite_a": {
+        "passed": 8,
+        "total": 8,
+        "mean_think_tokens": 116.9,
+        "total_think_tokens": 935,
+        "total_wall_s": 13.15,
+        "forced_count": 0,
+        "cases": [
+          {
+            "case": "arithmetic",
+            "pass": true,
+            "think_tokens": 102,
+            "answer_tokens": 2,
+            "completion_tokens": 107,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.676,
+            "answer_preview": "81"
+          },
+          {
+            "case": "logic",
+            "pass": true,
+            "think_tokens": 55,
+            "answer_tokens": 1,
+            "completion_tokens": 59,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 0.912,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "constraint",
+            "pass": true,
+            "think_tokens": 246,
+            "answer_tokens": 5,
+            "completion_tokens": 254,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.528,
+            "answer_preview": "blue, cyan, gold"
+          },
+          {
+            "case": "extraction",
+            "pass": true,
+            "think_tokens": 115,
+            "answer_tokens": 28,
+            "completion_tokens": 146,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.625,
+            "answer_preview": "{\"name\":\"Mira Chen\",\"date\":\"2025-04-17\",\"amount\":42.50}"
+          },
+          {
+            "case": "coding",
+            "pass": true,
+            "think_tokens": 112,
+            "answer_tokens": 7,
+            "completion_tokens": 122,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.311,
+            "answer_preview": "[3,2,1]"
+          },
+          {
+            "case": "agent_tool",
+            "pass": true,
+            "think_tokens": 84,
+            "answer_tokens": 1,
+            "completion_tokens": 88,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.037,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "reasoning",
+            "pass": true,
+            "think_tokens": 106,
+            "answer_tokens": 5,
+            "completion_tokens": 114,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.431,
+            "answer_preview": "01:20"
+          },
+          {
+            "case": "data",
+            "pass": true,
+            "think_tokens": 115,
+            "answer_tokens": 18,
+            "completion_tokens": 136,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.626,
+            "answer_preview": "[\n  \"B\",\n  \"D\",\n  \"C\"\n]"
+          }
+        ]
+      },
+      "suite_b_32768": {
+        "passed": 10,
+        "total": 10,
+        "mean_think_tokens": 1435.6,
+        "total_think_tokens": 14356,
+        "total_wall_s": 146.4,
+        "forced_count": 1,
+        "cases": [
+          {
+            "case": "math_mod",
+            "pass": true,
+            "think_tokens": 269,
+            "answer_tokens": 2,
+            "completion_tokens": 274,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.741,
+            "answer_preview": "49"
+          },
+          {
+            "case": "math_combo",
+            "pass": true,
+            "think_tokens": 513,
+            "answer_tokens": 3,
+            "completion_tokens": 519,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 4.687,
+            "answer_preview": "401"
+          },
+          {
+            "case": "math_dioph",
+            "pass": true,
+            "think_tokens": 601,
+            "answer_tokens": 2,
+            "completion_tokens": 606,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 6.675,
+            "answer_preview": "15"
+          },
+          {
+            "case": "math_grid",
+            "pass": true,
+            "think_tokens": 221,
+            "answer_tokens": 3,
+            "completion_tokens": 227,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.456,
+            "answer_preview": "262"
+          },
+          {
+            "case": "code_edit_dist",
+            "pass": true,
+            "think_tokens": 6169,
+            "answer_tokens": 1,
+            "completion_tokens": 6176,
+            "forced_at": 6145,
+            "finish_reason": "stop",
+            "wall_s": 47.379,
+            "answer_preview": "6"
+          },
+          {
+            "case": "code_graph",
+            "pass": true,
+            "think_tokens": 327,
+            "answer_tokens": 1,
+            "completion_tokens": 331,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.98,
+            "answer_preview": "9"
+          },
+          {
+            "case": "code_trace",
+            "pass": true,
+            "think_tokens": 378,
+            "answer_tokens": 1,
+            "completion_tokens": 382,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.255,
+            "answer_preview": "7"
+          },
+          {
+            "case": "if_json_words",
+            "pass": true,
+            "think_tokens": 813,
+            "answer_tokens": 21,
+            "completion_tokens": 837,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 10.844,
+            "answer_preview": "{\"words\":[\"sable\",\"screw\",\"siren\",\"solar\"],\"total_chars\":20}"
+          },
+          {
+            "case": "if_bullets",
+            "pass": true,
+            "think_tokens": 449,
+            "answer_tokens": 33,
+            "completion_tokens": 485,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 5.368,
+            "answer_preview": "- It synchronizes sequence numbers before data transfer begins.\n- It confirms both endpoints can send and receive reliably.\n- It confirms the connection is mutu"
+          },
+          {
+            "case": "agent_debug",
+            "pass": true,
+            "think_tokens": 4616,
+            "answer_tokens": 15,
+            "completion_tokens": 4635,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 60.019,
+            "answer_preview": "{\"bug_file\":\"cache.py\",\"cause_code\":\"CLOCK_MISMATCH\"}"
+          }
+        ]
+      },
+      "speed": {
+        "p48_nothink": {
+          "ttft_s": 5.245,
+          "wall_s": 6.644,
+          "prefill_tok_s": 921.58,
+          "decode_tok_s": 140.09,
+          "think_tokens": 0,
+          "answer_tokens": 197,
+          "usage": {
+            "prompt_tokens": 4834,
+            "completion_tokens": 197,
+            "total_tokens": 5031,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "p48_think": {
+          "ttft_s": 5.233,
+          "wall_s": 6.267,
+          "prefill_tok_s": 931.32,
+          "decode_tok_s": 109.29,
+          "think_tokens": 71,
+          "answer_tokens": 40,
+          "usage": {
+            "prompt_tokens": 4874,
+            "completion_tokens": 114,
+            "total_tokens": 4988,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        }
+      },
+      "vram_plan": {
+        "adapted": "",
+        "allocated_at_load_bytes": 15356255404,
+        "budget_bytes": 15356329984,
+        "cuda_context_bytes": 452595712,
+        "decode_graph_bytes": 20621336,
+        "drafter_round_bytes": 44673544,
+        "free_at_start_bytes": 16614621184,
+        "headroom_bytes": 1258291200,
+        "hq_residual_window_bytes": 71303296,
+        "kv_page_count": 4325,
+        "kv_pool_bytes": 2551021568,
+        "kv_pool_pages": 4325,
+        "kv_pool_policy": "resident",
+        "kv_pool_tokens": 276800,
+        "lane_state_bytes": 393760768,
+        "media_embedding_bytes": 0,
+        "mode": "derived",
+        "oversubscribed": false,
+        "process_held_bytes": 0,
+        "residual_bytes": 124474800,
+        "retained_device_slots": 0,
+        "retained_host_bytes": 930128896,
+        "retained_host_slots": 4,
+        "retained_slots_bytes": 0,
+        "sampling_bytes": 1156768,
+        "total_bytes": 15356255404,
+        "trellis_workspace_bytes": 36225280,
+        "verify_round_bytes": 38034872,
+        "vision_residency": "host",
+        "weights_bytes": 11226462980,
+        "workspace_bytes": 395924480
+      },
+      "kv_pool": {
+        "budget_bytes": 2550988800,
+        "bytes_per_token": 9216,
+        "kv_format": "hq-e8-2b",
+        "max_context_tokens": 262144,
+        "page_count": 4325,
+        "pool_bytes": 2550988800,
+        "rope_scaling": "none",
+        "token_capacity": 276800,
+        "vision_max_tokens": 4096,
+        "vision_reserved_bytes": 25600
+      },
+      "vram_loaded": {
+        "allocated_at_load_bytes": 15356255404,
+        "free_after_load_bytes": 1652359168,
+        "free_memory_delta_bytes": 14962262016
+      },
+      "spec_summary": {
+        "requests": 20,
+        "spec_accepted": 12751,
+        "spec_drafted": 21336,
+        "spec_rounds": 3048,
+        "accept_per_round": 4.183,
+        "accept_rate": 0.5976,
+        "mean_itl_ms": 9.03
+      },
+      "loop_guard_events": []
+    }
+  }
+}

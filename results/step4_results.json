@@ -1,0 +1,1516 @@
+{
+  "timestamp": "2026-12-01T10:42:01+0700",
+  "server": "/home/kongpop/AI/work/ignis-dspine/target/x86_64-unknown-linux-gnu/release/ignis-server",
+  "configs": {
+    "v1_two_phase": {
+      "adapter": "/home/kongpop/AI/alr-dr/wsp_artifacts/wsp_v1_orth.iwsp",
+      "scale": "1.0",
+      "relu": "0",
+      "two_phase": "1",
+      "p1_gates": "1,0,0,0",
+      "p2_gates": "0,0,0,0",
+      "suite_a": {
+        "passed": 8,
+        "total": 8,
+        "mean_think_tokens": 92.9,
+        "total_think_tokens": 743,
+        "total_wall_s": 10.7,
+        "forced_count": 0,
+        "cases": [
+          {
+            "case": "arithmetic",
+            "pass": true,
+            "think_tokens": 78,
+            "answer_tokens": 2,
+            "completion_tokens": 83,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.107,
+            "answer_preview": "81"
+          },
+          {
+            "case": "logic",
+            "pass": true,
+            "think_tokens": 40,
+            "answer_tokens": 1,
+            "completion_tokens": 44,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 0.652,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "constraint",
+            "pass": true,
+            "think_tokens": 154,
+            "answer_tokens": 5,
+            "completion_tokens": 162,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.23,
+            "answer_preview": "blue, cyan, pink"
+          },
+          {
+            "case": "extraction",
+            "pass": true,
+            "think_tokens": 102,
+            "answer_tokens": 28,
+            "completion_tokens": 133,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.635,
+            "answer_preview": "{\"name\":\"Mira Chen\",\"date\":\"2025-04-17\",\"amount\":42.50}"
+          },
+          {
+            "case": "coding",
+            "pass": true,
+            "think_tokens": 98,
+            "answer_tokens": 7,
+            "completion_tokens": 108,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.229,
+            "answer_preview": "[3,2,1]"
+          },
+          {
+            "case": "agent_tool",
+            "pass": true,
+            "think_tokens": 80,
+            "answer_tokens": 1,
+            "completion_tokens": 84,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.012,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "reasoning",
+            "pass": true,
+            "think_tokens": 78,
+            "answer_tokens": 5,
+            "completion_tokens": 86,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.297,
+            "answer_preview": "01:20"
+          },
+          {
+            "case": "data",
+            "pass": true,
+            "think_tokens": 113,
+            "answer_tokens": 18,
+            "completion_tokens": 134,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.54,
+            "answer_preview": "[\n  \"B\",\n  \"D\",\n  \"C\"\n]"
+          }
+        ]
+      },
+      "suite_b": {
+        "passed": 8,
+        "total": 10,
+        "mean_think_tokens": 1652.1,
+        "total_think_tokens": 16521,
+        "total_wall_s": 159.56,
+        "forced_count": 2,
+        "cases": [
+          {
+            "case": "math_mod",
+            "pass": true,
+            "think_tokens": 225,
+            "answer_tokens": 2,
+            "completion_tokens": 230,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.525,
+            "answer_preview": "49"
+          },
+          {
+            "case": "math_combo",
+            "pass": true,
+            "think_tokens": 503,
+            "answer_tokens": 3,
+            "completion_tokens": 509,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 4.618,
+            "answer_preview": "401"
+          },
+          {
+            "case": "math_dioph",
+            "pass": true,
+            "think_tokens": 361,
+            "answer_tokens": 2,
+            "completion_tokens": 366,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 4.228,
+            "answer_preview": "15"
+          },
+          {
+            "case": "math_grid",
+            "pass": true,
+            "think_tokens": 201,
+            "answer_tokens": 3,
+            "completion_tokens": 207,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.007,
+            "answer_preview": "262"
+          },
+          {
+            "case": "code_edit_dist",
+            "pass": true,
+            "think_tokens": 6178,
+            "answer_tokens": 1,
+            "completion_tokens": 6182,
+            "forced_at": 6151,
+            "finish_reason": "stop",
+            "wall_s": 55.555,
+            "answer_preview": "6"
+          },
+          {
+            "case": "code_graph",
+            "pass": false,
+            "think_tokens": 226,
+            "answer_tokens": 2,
+            "completion_tokens": 231,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.125,
+            "answer_preview": "11"
+          },
+          {
+            "case": "code_trace",
+            "pass": true,
+            "think_tokens": 355,
+            "answer_tokens": 1,
+            "completion_tokens": 359,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.141,
+            "answer_preview": "7"
+          },
+          {
+            "case": "if_json_words",
+            "pass": false,
+            "think_tokens": 6173,
+            "answer_tokens": 21,
+            "completion_tokens": 6197,
+            "forced_at": 6146,
+            "finish_reason": "stop",
+            "wall_s": 54.783,
+            "answer_preview": "{\"words\":[\"sable\",\"safer\",\"sable\",\"sable\"],\"total_chars\":20}"
+          },
+          {
+            "case": "if_bullets",
+            "pass": true,
+            "think_tokens": 257,
+            "answer_tokens": 35,
+            "completion_tokens": 295,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.229,
+            "answer_preview": "- It synchronizes sequence numbers before data transfer begins.\n- It confirms both sides can send and receive reliably.\n- It establishes a shared state before c"
+          },
+          {
+            "case": "agent_debug",
+            "pass": true,
+            "think_tokens": 2042,
+            "answer_tokens": 25,
+            "completion_tokens": 2070,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 27.35,
+            "answer_preview": "{\n  \"bug_file\": \"cache.py\",\n  \"cause_code\": \"CLOCK_MISMATCH\"\n}"
+          }
+        ]
+      },
+      "speed": {
+        "p48_nothink": {
+          "ttft_s": 5.216,
+          "wall_s": 6.583,
+          "prefill_tok_s": 926.73,
+          "decode_tok_s": 144.16,
+          "think_tokens": 0,
+          "answer_tokens": 198,
+          "usage": {
+            "prompt_tokens": 4834,
+            "completion_tokens": 198,
+            "total_tokens": 5032,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "p48_think": {
+          "ttft_s": 5.202,
+          "wall_s": 6.058,
+          "prefill_tok_s": 936.86,
+          "decode_tok_s": 125.14,
+          "think_tokens": 65,
+          "answer_tokens": 40,
+          "usage": {
+            "prompt_tokens": 4874,
+            "completion_tokens": 108,
+            "total_tokens": 4982,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        }
+      },
+      "vram_loaded": {
+        "allocated_at_load_bytes": 15356255404,
+        "free_after_load_bytes": 1652359168,
+        "free_memory_delta_bytes": 14962262016
+      },
+      "kv_pool": {
+        "budget_bytes": 2869493760,
+        "bytes_per_token": 9216,
+        "kv_format": "hq-e8-2b",
+        "max_context_tokens": 262144,
+        "page_count": 4865,
+        "pool_bytes": 2869493760,
+        "rope_scaling": "none",
+        "token_capacity": 311360,
+        "vision_max_tokens": 4096,
+        "vision_reserved_bytes": 25600
+      },
+      "spec_summary": {
+        "requests": 20,
+        "spec_accepted": 14437,
+        "spec_drafted": 23163,
+        "spec_rounds": 3309,
+        "accept_per_round": 4.363,
+        "accept_rate": 0.6233,
+        "mean_itl_ms": 8.58
+      },
+      "loop_guard_events": 2,
+      "wsp_lines": [
+        "[ignis-wsp] loaded /home/kongpop/AI/alr-dr/wsp_artifacts/wsp_v1_orth.iwsp layers=9 rank=1 vram_bytes=438288 scale=1.0000 relu=0 two_phase=1 p1=[1.00,0.00,0.00,0.00] p2=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #1 -> phase=2 gates=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #2 -> phase=1 gates=[1.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #3 -> phase=2 gates=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #4 -> phase=1 gates=[1.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #5 -> phase=2 gates=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #6 -> phase=1 gates=[1.00,0.00,0.00,0.00]"
+      ],
+      "p48_nothink_itl_ms": 6.934,
+      "p48_nothink_acc_rnd": 6.107,
+      "p48_think_itl_ms": 7.991,
+      "p48_think_acc_rnd": 5.056
+    },
+    "v24_fixed_mid_2p": {
+      "adapter": "/home/kongpop/AI/alr-dr/wsp_artifacts/wsp_v24_fixed_mid.iwsp",
+      "scale": "1.0",
+      "relu": "1",
+      "two_phase": "1",
+      "p1_gates": "1,1,1,0",
+      "p2_gates": "0,0,0,0",
+      "suite_a": {
+        "passed": 8,
+        "total": 8,
+        "mean_think_tokens": 103.2,
+        "total_think_tokens": 826,
+        "total_wall_s": 11.65,
+        "forced_count": 0,
+        "cases": [
+          {
+            "case": "arithmetic",
+            "pass": true,
+            "think_tokens": 107,
+            "answer_tokens": 2,
+            "completion_tokens": 112,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.492,
+            "answer_preview": "81"
+          },
+          {
+            "case": "logic",
+            "pass": true,
+            "think_tokens": 55,
+            "answer_tokens": 1,
+            "completion_tokens": 59,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 0.797,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "constraint",
+            "pass": true,
+            "think_tokens": 166,
+            "answer_tokens": 5,
+            "completion_tokens": 174,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.334,
+            "answer_preview": "blue,cyan,pink"
+          },
+          {
+            "case": "extraction",
+            "pass": true,
+            "think_tokens": 108,
+            "answer_tokens": 28,
+            "completion_tokens": 139,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.832,
+            "answer_preview": "{\"name\":\"Mira Chen\",\"date\":\"2025-04-17\",\"amount\":42.50}"
+          },
+          {
+            "case": "coding",
+            "pass": true,
+            "think_tokens": 96,
+            "answer_tokens": 7,
+            "completion_tokens": 106,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.185,
+            "answer_preview": "[3,2,1]"
+          },
+          {
+            "case": "agent_tool",
+            "pass": true,
+            "think_tokens": 102,
+            "answer_tokens": 1,
+            "completion_tokens": 106,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.255,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "reasoning",
+            "pass": true,
+            "think_tokens": 75,
+            "answer_tokens": 5,
+            "completion_tokens": 83,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.303,
+            "answer_preview": "01:20"
+          },
+          {
+            "case": "data",
+            "pass": true,
+            "think_tokens": 117,
+            "answer_tokens": 18,
+            "completion_tokens": 138,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.45,
+            "answer_preview": "[\n  \"B\",\n  \"D\",\n  \"C\"\n]"
+          }
+        ]
+      },
+      "suite_b": {
+        "passed": 9,
+        "total": 10,
+        "mean_think_tokens": 1467.3,
+        "total_think_tokens": 14673,
+        "total_wall_s": 139.9,
+        "forced_count": 0,
+        "cases": [
+          {
+            "case": "math_mod",
+            "pass": true,
+            "think_tokens": 285,
+            "answer_tokens": 2,
+            "completion_tokens": 290,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.681,
+            "answer_preview": "49"
+          },
+          {
+            "case": "math_combo",
+            "pass": true,
+            "think_tokens": 411,
+            "answer_tokens": 3,
+            "completion_tokens": 417,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 4.103,
+            "answer_preview": "401"
+          },
+          {
+            "case": "math_dioph",
+            "pass": true,
+            "think_tokens": 659,
+            "answer_tokens": 2,
+            "completion_tokens": 664,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 7.248,
+            "answer_preview": "15"
+          },
+          {
+            "case": "math_grid",
+            "pass": true,
+            "think_tokens": 200,
+            "answer_tokens": 3,
+            "completion_tokens": 206,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.015,
+            "answer_preview": "262"
+          },
+          {
+            "case": "code_edit_dist",
+            "pass": true,
+            "think_tokens": 4866,
+            "answer_tokens": 1,
+            "completion_tokens": 4870,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 39.0,
+            "answer_preview": "6"
+          },
+          {
+            "case": "code_graph",
+            "pass": true,
+            "think_tokens": 274,
+            "answer_tokens": 1,
+            "completion_tokens": 278,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.51,
+            "answer_preview": "9"
+          },
+          {
+            "case": "code_trace",
+            "pass": true,
+            "think_tokens": 363,
+            "answer_tokens": 1,
+            "completion_tokens": 367,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.24,
+            "answer_preview": "7"
+          },
+          {
+            "case": "if_json_words",
+            "pass": false,
+            "think_tokens": 5194,
+            "answer_tokens": 21,
+            "completion_tokens": 5218,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 47.163,
+            "answer_preview": "{\"words\":[\"sable\",\"sable\",\"sable\",\"sable\"],\"total_chars\":20}"
+          },
+          {
+            "case": "if_bullets",
+            "pass": true,
+            "think_tokens": 455,
+            "answer_tokens": 36,
+            "completion_tokens": 494,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 5.936,
+            "answer_preview": "- TCP handshake synchronizes initial sequence numbers before data flows.\n- It confirms both endpoints can send and receive reliably.\n- The exchange verifies con"
+          },
+          {
+            "case": "agent_debug",
+            "pass": true,
+            "think_tokens": 1966,
+            "answer_tokens": 25,
+            "completion_tokens": 1994,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 26.0,
+            "answer_preview": "{\n  \"bug_file\": \"cache.py\",\n  \"cause_code\": \"CLOCK_MISMATCH\"\n}"
+          }
+        ]
+      },
+      "speed": {
+        "p48_nothink": {
+          "ttft_s": 5.227,
+          "wall_s": 6.59,
+          "prefill_tok_s": 924.84,
+          "decode_tok_s": 144.51,
+          "think_tokens": 0,
+          "answer_tokens": 198,
+          "usage": {
+            "prompt_tokens": 4834,
+            "completion_tokens": 198,
+            "total_tokens": 5032,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "p48_think": {
+          "ttft_s": 5.207,
+          "wall_s": 6.014,
+          "prefill_tok_s": 936.08,
+          "decode_tok_s": 132.61,
+          "think_tokens": 65,
+          "answer_tokens": 40,
+          "usage": {
+            "prompt_tokens": 4874,
+            "completion_tokens": 108,
+            "total_tokens": 4982,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        }
+      },
+      "vram_loaded": {
+        "allocated_at_load_bytes": 15356255404,
+        "free_after_load_bytes": 1652359168,
+        "free_memory_delta_bytes": 14962262016
+      },
+      "kv_pool": {
+        "budget_bytes": 2869493760,
+        "bytes_per_token": 9216,
+        "kv_format": "hq-e8-2b",
+        "max_context_tokens": 262144,
+        "page_count": 4865,
+        "pool_bytes": 2869493760,
+        "rope_scaling": "none",
+        "token_capacity": 311360,
+        "vision_max_tokens": 4096,
+        "vision_reserved_bytes": 25600
+      },
+      "spec_summary": {
+        "requests": 20,
+        "spec_accepted": 8800,
+        "spec_drafted": 14308,
+        "spec_rounds": 2044,
+        "accept_per_round": 4.305,
+        "accept_rate": 0.615,
+        "mean_itl_ms": 8.92
+      },
+      "loop_guard_events": 3,
+      "wsp_lines": [
+        "[ignis-wsp] loaded /home/kongpop/AI/alr-dr/wsp_artifacts/wsp_v24_fixed_mid.iwsp layers=9 rank=4 vram_bytes=1654800 scale=1.0000 relu=1 two_phase=1 p1=[1.00,1.00,1.00,0.00] p2=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #1 -> phase=2 gates=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #2 -> phase=1 gates=[1.00,1.00,1.00,0.00]",
+        "[ignis-wsp] phase_switch #3 -> phase=2 gates=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #4 -> phase=1 gates=[1.00,1.00,1.00,0.00]",
+        "[ignis-wsp] phase_switch #5 -> phase=2 gates=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #6 -> phase=1 gates=[1.00,1.00,1.00,0.00]"
+      ],
+      "p48_nothink_itl_ms": 6.919,
+      "p48_nothink_acc_rnd": 6.107,
+      "p48_think_itl_ms": 7.533,
+      "p48_think_acc_rnd": 5.412
+    },
+    "v24_fixed_mid_2p_p2on": {
+      "adapter": "/home/kongpop/AI/alr-dr/wsp_artifacts/wsp_v24_fixed_mid.iwsp",
+      "scale": "1.0",
+      "relu": "1",
+      "two_phase": "1",
+      "p1_gates": "1,1,1,0",
+      "p2_gates": "0,0,0,1",
+      "suite_a": {
+        "passed": 8,
+        "total": 8,
+        "mean_think_tokens": 104.0,
+        "total_think_tokens": 832,
+        "total_wall_s": 11.65,
+        "forced_count": 0,
+        "cases": [
+          {
+            "case": "arithmetic",
+            "pass": true,
+            "think_tokens": 107,
+            "answer_tokens": 2,
+            "completion_tokens": 112,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.492,
+            "answer_preview": "81"
+          },
+          {
+            "case": "logic",
+            "pass": true,
+            "think_tokens": 61,
+            "answer_tokens": 1,
+            "completion_tokens": 65,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 0.846,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "constraint",
+            "pass": true,
+            "think_tokens": 166,
+            "answer_tokens": 5,
+            "completion_tokens": 174,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.384,
+            "answer_preview": "blue,cyan,pink"
+          },
+          {
+            "case": "extraction",
+            "pass": true,
+            "think_tokens": 108,
+            "answer_tokens": 28,
+            "completion_tokens": 139,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.835,
+            "answer_preview": "{\"name\":\"Mira Chen\",\"date\":\"2025-04-17\",\"amount\":42.50}"
+          },
+          {
+            "case": "coding",
+            "pass": true,
+            "think_tokens": 96,
+            "answer_tokens": 7,
+            "completion_tokens": 106,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.138,
+            "answer_preview": "[3,2,1]"
+          },
+          {
+            "case": "agent_tool",
+            "pass": true,
+            "think_tokens": 102,
+            "answer_tokens": 1,
+            "completion_tokens": 106,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.256,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "reasoning",
+            "pass": true,
+            "think_tokens": 75,
+            "answer_tokens": 5,
+            "completion_tokens": 83,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.254,
+            "answer_preview": "01:20"
+          },
+          {
+            "case": "data",
+            "pass": true,
+            "think_tokens": 117,
+            "answer_tokens": 18,
+            "completion_tokens": 138,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.45,
+            "answer_preview": "[\n  \"B\",\n  \"D\",\n  \"C\"\n]"
+          }
+        ]
+      },
+      "suite_b": {
+        "passed": 9,
+        "total": 10,
+        "mean_think_tokens": 1525.8,
+        "total_think_tokens": 15258,
+        "total_wall_s": 141.82,
+        "forced_count": 2,
+        "cases": [
+          {
+            "case": "math_mod",
+            "pass": true,
+            "think_tokens": 325,
+            "answer_tokens": 2,
+            "completion_tokens": 330,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.214,
+            "answer_preview": "49"
+          },
+          {
+            "case": "math_combo",
+            "pass": true,
+            "think_tokens": 393,
+            "answer_tokens": 3,
+            "completion_tokens": 399,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.958,
+            "answer_preview": "401"
+          },
+          {
+            "case": "math_dioph",
+            "pass": true,
+            "think_tokens": 555,
+            "answer_tokens": 2,
+            "completion_tokens": 560,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 5.894,
+            "answer_preview": "15"
+          },
+          {
+            "case": "math_grid",
+            "pass": true,
+            "think_tokens": 200,
+            "answer_tokens": 3,
+            "completion_tokens": 206,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.013,
+            "answer_preview": "262"
+          },
+          {
+            "case": "code_edit_dist",
+            "pass": true,
+            "think_tokens": 6172,
+            "answer_tokens": 1,
+            "completion_tokens": 6176,
+            "forced_at": 6145,
+            "finish_reason": "stop",
+            "wall_s": 54.847,
+            "answer_preview": "6"
+          },
+          {
+            "case": "code_graph",
+            "pass": true,
+            "think_tokens": 342,
+            "answer_tokens": 1,
+            "completion_tokens": 346,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.854,
+            "answer_preview": "9"
+          },
+          {
+            "case": "code_trace",
+            "pass": true,
+            "think_tokens": 357,
+            "answer_tokens": 1,
+            "completion_tokens": 361,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.187,
+            "answer_preview": "7"
+          },
+          {
+            "case": "if_json_words",
+            "pass": false,
+            "think_tokens": 6178,
+            "answer_tokens": 21,
+            "completion_tokens": 6202,
+            "forced_at": 6151,
+            "finish_reason": "stop",
+            "wall_s": 55.48,
+            "answer_preview": "{\"words\":[\"sable\",\"sable\",\"sable\",\"sable\"],\"total_chars\":20}"
+          },
+          {
+            "case": "if_bullets",
+            "pass": true,
+            "think_tokens": 330,
+            "answer_tokens": 36,
+            "completion_tokens": 369,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 5.079,
+            "answer_preview": "- TCP handshake synchronizes initial sequence numbers before data flows.\n- It confirms both endpoints can send and receive reliably.\n- The exchange verifies con"
+          },
+          {
+            "case": "agent_debug",
+            "pass": true,
+            "think_tokens": 406,
+            "answer_tokens": 25,
+            "completion_tokens": 434,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 5.294,
+            "answer_preview": "{\n  \"bug_file\": \"cache.py\",\n  \"cause_code\": \"CLOCK_MISMATCH\"\n}"
+          }
+        ]
+      },
+      "speed": {
+        "p48_nothink": {
+          "ttft_s": 5.23,
+          "wall_s": 6.398,
+          "prefill_tok_s": 924.23,
+          "decode_tok_s": 139.65,
+          "think_tokens": 0,
+          "answer_tokens": 164,
+          "usage": {
+            "prompt_tokens": 4834,
+            "completion_tokens": 164,
+            "total_tokens": 4998,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "p48_think": {
+          "ttft_s": 5.211,
+          "wall_s": 6.022,
+          "prefill_tok_s": 935.34,
+          "decode_tok_s": 131.88,
+          "think_tokens": 65,
+          "answer_tokens": 40,
+          "usage": {
+            "prompt_tokens": 4874,
+            "completion_tokens": 108,
+            "total_tokens": 4982,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        }
+      },
+      "vram_loaded": {
+        "allocated_at_load_bytes": 15356255404,
+        "free_after_load_bytes": 1652359168,
+        "free_memory_delta_bytes": 14962262016
+      },
+      "kv_pool": {
+        "budget_bytes": 2869493760,
+        "bytes_per_token": 9216,
+        "kv_format": "hq-e8-2b",
+        "max_context_tokens": 262144,
+        "page_count": 4865,
+        "pool_bytes": 2869493760,
+        "rope_scaling": "none",
+        "token_capacity": 311360,
+        "vision_max_tokens": 4096,
+        "vision_reserved_bytes": 25600
+      },
+      "spec_summary": {
+        "requests": 20,
+        "spec_accepted": 13581,
+        "spec_drafted": 20699,
+        "spec_rounds": 2957,
+        "accept_per_round": 4.593,
+        "accept_rate": 0.6561,
+        "mean_itl_ms": 8.66
+      },
+      "loop_guard_events": 1,
+      "wsp_lines": [
+        "[ignis-wsp] loaded /home/kongpop/AI/alr-dr/wsp_artifacts/wsp_v24_fixed_mid.iwsp layers=9 rank=4 vram_bytes=1654800 scale=1.0000 relu=1 two_phase=1 p1=[1.00,1.00,1.00,0.00] p2=[0.00,0.00,0.00,1.00]",
+        "[ignis-wsp] phase_switch #1 -> phase=2 gates=[0.00,0.00,0.00,1.00]",
+        "[ignis-wsp] phase_switch #2 -> phase=1 gates=[1.00,1.00,1.00,0.00]",
+        "[ignis-wsp] phase_switch #3 -> phase=2 gates=[0.00,0.00,0.00,1.00]",
+        "[ignis-wsp] phase_switch #4 -> phase=1 gates=[1.00,1.00,1.00,0.00]",
+        "[ignis-wsp] phase_switch #5 -> phase=2 gates=[0.00,0.00,0.00,1.00]",
+        "[ignis-wsp] phase_switch #6 -> phase=1 gates=[1.00,1.00,1.00,0.00]"
+      ],
+      "p48_nothink_itl_ms": 7.16,
+      "p48_nothink_acc_rnd": 5.875,
+      "p48_think_itl_ms": 7.579,
+      "p48_think_acc_rnd": 5.412
+    },
+    "v24_fixed_taper_2p": {
+      "adapter": "/home/kongpop/AI/alr-dr/wsp_artifacts/wsp_v24_fixed_taper.iwsp",
+      "scale": "1.0",
+      "relu": "1",
+      "two_phase": "1",
+      "p1_gates": "1,1,1,0",
+      "p2_gates": "0,0,0,0",
+      "suite_a": {
+        "passed": 8,
+        "total": 8,
+        "mean_think_tokens": 105.6,
+        "total_think_tokens": 845,
+        "total_wall_s": 11.91,
+        "forced_count": 0,
+        "cases": [
+          {
+            "case": "arithmetic",
+            "pass": true,
+            "think_tokens": 100,
+            "answer_tokens": 2,
+            "completion_tokens": 105,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.544,
+            "answer_preview": "81"
+          },
+          {
+            "case": "logic",
+            "pass": true,
+            "think_tokens": 64,
+            "answer_tokens": 1,
+            "completion_tokens": 68,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 0.846,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "constraint",
+            "pass": true,
+            "think_tokens": 167,
+            "answer_tokens": 5,
+            "completion_tokens": 175,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.343,
+            "answer_preview": "blue,cyan,pink"
+          },
+          {
+            "case": "extraction",
+            "pass": true,
+            "think_tokens": 84,
+            "answer_tokens": 28,
+            "completion_tokens": 115,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.594,
+            "answer_preview": "{\"name\":\"Mira Chen\",\"date\":\"2025-04-17\",\"amount\":42.50}"
+          },
+          {
+            "case": "coding",
+            "pass": true,
+            "think_tokens": 96,
+            "answer_tokens": 7,
+            "completion_tokens": 106,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.091,
+            "answer_preview": "[3,2,1]"
+          },
+          {
+            "case": "agent_tool",
+            "pass": true,
+            "think_tokens": 106,
+            "answer_tokens": 1,
+            "completion_tokens": 110,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.306,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "reasoning",
+            "pass": true,
+            "think_tokens": 75,
+            "answer_tokens": 5,
+            "completion_tokens": 83,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.305,
+            "answer_preview": "01:20"
+          },
+          {
+            "case": "data",
+            "pass": true,
+            "think_tokens": 153,
+            "answer_tokens": 18,
+            "completion_tokens": 174,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.886,
+            "answer_preview": "[\n  \"B\",\n  \"D\",\n  \"C\"\n]"
+          }
+        ]
+      },
+      "suite_b": {
+        "passed": 9,
+        "total": 10,
+        "mean_think_tokens": 1710.4,
+        "total_think_tokens": 17104,
+        "total_wall_s": 163.5,
+        "forced_count": 2,
+        "cases": [
+          {
+            "case": "math_mod",
+            "pass": true,
+            "think_tokens": 332,
+            "answer_tokens": 2,
+            "completion_tokens": 337,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.219,
+            "answer_preview": "49"
+          },
+          {
+            "case": "math_combo",
+            "pass": true,
+            "think_tokens": 389,
+            "answer_tokens": 3,
+            "completion_tokens": 395,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.725,
+            "answer_preview": "401"
+          },
+          {
+            "case": "math_dioph",
+            "pass": true,
+            "think_tokens": 458,
+            "answer_tokens": 2,
+            "completion_tokens": 463,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 5.085,
+            "answer_preview": "15"
+          },
+          {
+            "case": "math_grid",
+            "pass": true,
+            "think_tokens": 231,
+            "answer_tokens": 3,
+            "completion_tokens": 237,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.501,
+            "answer_preview": "262"
+          },
+          {
+            "case": "code_edit_dist",
+            "pass": true,
+            "think_tokens": 6173,
+            "answer_tokens": 1,
+            "completion_tokens": 6177,
+            "forced_at": 6146,
+            "finish_reason": "stop",
+            "wall_s": 51.059,
+            "answer_preview": "6"
+          },
+          {
+            "case": "code_graph",
+            "pass": true,
+            "think_tokens": 349,
+            "answer_tokens": 1,
+            "completion_tokens": 353,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.908,
+            "answer_preview": "9"
+          },
+          {
+            "case": "code_trace",
+            "pass": true,
+            "think_tokens": 358,
+            "answer_tokens": 1,
+            "completion_tokens": 362,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.291,
+            "answer_preview": "7"
+          },
+          {
+            "case": "if_json_words",
+            "pass": false,
+            "think_tokens": 6177,
+            "answer_tokens": 21,
+            "completion_tokens": 6201,
+            "forced_at": 6150,
+            "finish_reason": "stop",
+            "wall_s": 56.929,
+            "answer_preview": "{\"words\":[\"sable\",\"safer\",\"sable\",\"sable\"],\"total_chars\":20}"
+          },
+          {
+            "case": "if_bullets",
+            "pass": true,
+            "think_tokens": 490,
+            "answer_tokens": 36,
+            "completion_tokens": 529,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 6.049,
+            "answer_preview": "- TCP handshake synchronizes initial sequence numbers before data flows.\n- It confirms both endpoints can send and receive reliably.\n- This three-way exchange v"
+          },
+          {
+            "case": "agent_debug",
+            "pass": true,
+            "think_tokens": 2147,
+            "answer_tokens": 25,
+            "completion_tokens": 2175,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 28.735,
+            "answer_preview": "{\n  \"bug_file\": \"cache.py\",\n  \"cause_code\": \"CLOCK_MISMATCH\"\n}"
+          }
+        ]
+      },
+      "speed": {
+        "p48_nothink": {
+          "ttft_s": 5.225,
+          "wall_s": 6.587,
+          "prefill_tok_s": 925.11,
+          "decode_tok_s": 144.67,
+          "think_tokens": 0,
+          "answer_tokens": 198,
+          "usage": {
+            "prompt_tokens": 4834,
+            "completion_tokens": 198,
+            "total_tokens": 5032,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "p48_think": {
+          "ttft_s": 5.209,
+          "wall_s": 6.016,
+          "prefill_tok_s": 935.74,
+          "decode_tok_s": 132.55,
+          "think_tokens": 65,
+          "answer_tokens": 40,
+          "usage": {
+            "prompt_tokens": 4874,
+            "completion_tokens": 108,
+            "total_tokens": 4982,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        }
+      },
+      "vram_loaded": {
+        "allocated_at_load_bytes": 15356255404,
+        "free_after_load_bytes": 1648164864,
+        "free_memory_delta_bytes": 14966456320
+      },
+      "kv_pool": {
+        "budget_bytes": 2869493760,
+        "bytes_per_token": 9216,
+        "kv_format": "hq-e8-2b",
+        "max_context_tokens": 262144,
+        "page_count": 4865,
+        "pool_bytes": 2869493760,
+        "rope_scaling": "none",
+        "token_capacity": 311360,
+        "vision_max_tokens": 4096,
+        "vision_reserved_bytes": 25600
+      },
+      "spec_summary": {
+        "requests": 20,
+        "spec_accepted": 15025,
+        "spec_drafted": 23842,
+        "spec_rounds": 3406,
+        "accept_per_round": 4.411,
+        "accept_rate": 0.6302,
+        "mean_itl_ms": 8.78
+      },
+      "loop_guard_events": 1,
+      "wsp_lines": [
+        "[ignis-wsp] loaded /home/kongpop/AI/alr-dr/wsp_artifacts/wsp_v24_fixed_taper.iwsp layers=14 rank=4 vram_bytes=2555920 scale=1.0000 relu=1 two_phase=1 p1=[1.00,1.00,1.00,0.00] p2=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #1 -> phase=2 gates=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #2 -> phase=1 gates=[1.00,1.00,1.00,0.00]",
+        "[ignis-wsp] phase_switch #3 -> phase=2 gates=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #4 -> phase=1 gates=[1.00,1.00,1.00,0.00]",
+        "[ignis-wsp] phase_switch #5 -> phase=2 gates=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #6 -> phase=1 gates=[1.00,1.00,1.00,0.00]"
+      ],
+      "p48_nothink_itl_ms": 6.909,
+      "p48_nothink_acc_rnd": 6.107,
+      "p48_think_itl_ms": 7.542,
+      "p48_think_acc_rnd": 5.412
+    },
+    "v24_fixed_mid_2p_1.5x": {
+      "adapter": "/home/kongpop/AI/alr-dr/wsp_artifacts/wsp_v24_fixed_mid.iwsp",
+      "scale": "1.5",
+      "relu": "1",
+      "two_phase": "1",
+      "p1_gates": "1,1,1,0",
+      "p2_gates": "0,0,0,0",
+      "suite_a": {
+        "passed": 8,
+        "total": 8,
+        "mean_think_tokens": 102.0,
+        "total_think_tokens": 816,
+        "total_wall_s": 11.61,
+        "forced_count": 0,
+        "cases": [
+          {
+            "case": "arithmetic",
+            "pass": true,
+            "think_tokens": 78,
+            "answer_tokens": 2,
+            "completion_tokens": 83,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.063,
+            "answer_preview": "81"
+          },
+          {
+            "case": "logic",
+            "pass": true,
+            "think_tokens": 55,
+            "answer_tokens": 1,
+            "completion_tokens": 59,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 0.798,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "constraint",
+            "pass": true,
+            "think_tokens": 157,
+            "answer_tokens": 5,
+            "completion_tokens": 165,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.385,
+            "answer_preview": "blue, cyan, pink"
+          },
+          {
+            "case": "extraction",
+            "pass": true,
+            "think_tokens": 136,
+            "answer_tokens": 28,
+            "completion_tokens": 167,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.219,
+            "answer_preview": "{\"name\":\"Mira Chen\",\"date\":\"2025-04-17\",\"amount\":42.50}"
+          },
+          {
+            "case": "coding",
+            "pass": true,
+            "think_tokens": 96,
+            "answer_tokens": 7,
+            "completion_tokens": 106,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.137,
+            "answer_preview": "[3,2,1]"
+          },
+          {
+            "case": "agent_tool",
+            "pass": true,
+            "think_tokens": 102,
+            "answer_tokens": 1,
+            "completion_tokens": 106,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.256,
+            "answer_preview": "NO"
+          },
+          {
+            "case": "reasoning",
+            "pass": true,
+            "think_tokens": 75,
+            "answer_tokens": 5,
+            "completion_tokens": 83,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.301,
+            "answer_preview": "01:20"
+          },
+          {
+            "case": "data",
+            "pass": true,
+            "think_tokens": 117,
+            "answer_tokens": 18,
+            "completion_tokens": 138,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 1.451,
+            "answer_preview": "[\n  \"B\",\n  \"D\",\n  \"C\"\n]"
+          }
+        ]
+      },
+      "suite_b": {
+        "passed": 9,
+        "total": 10,
+        "mean_think_tokens": 1779.9,
+        "total_think_tokens": 17799,
+        "total_wall_s": 174.1,
+        "forced_count": 1,
+        "cases": [
+          {
+            "case": "math_mod",
+            "pass": true,
+            "think_tokens": 223,
+            "answer_tokens": 2,
+            "completion_tokens": 228,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.345,
+            "answer_preview": "49"
+          },
+          {
+            "case": "math_combo",
+            "pass": true,
+            "think_tokens": 511,
+            "answer_tokens": 3,
+            "completion_tokens": 517,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 4.927,
+            "answer_preview": "401"
+          },
+          {
+            "case": "math_dioph",
+            "pass": true,
+            "think_tokens": 379,
+            "answer_tokens": 2,
+            "completion_tokens": 384,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 4.245,
+            "answer_preview": "15"
+          },
+          {
+            "case": "math_grid",
+            "pass": true,
+            "think_tokens": 200,
+            "answer_tokens": 3,
+            "completion_tokens": 206,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 2.015,
+            "answer_preview": "262"
+          },
+          {
+            "case": "code_edit_dist",
+            "pass": true,
+            "think_tokens": 6174,
+            "answer_tokens": 1,
+            "completion_tokens": 6178,
+            "forced_at": 6147,
+            "finish_reason": "stop",
+            "wall_s": 47.66,
+            "answer_preview": "6"
+          },
+          {
+            "case": "code_graph",
+            "pass": true,
+            "think_tokens": 342,
+            "answer_tokens": 1,
+            "completion_tokens": 346,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.432,
+            "answer_preview": "9"
+          },
+          {
+            "case": "code_trace",
+            "pass": true,
+            "think_tokens": 358,
+            "answer_tokens": 1,
+            "completion_tokens": 362,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.286,
+            "answer_preview": "7"
+          },
+          {
+            "case": "if_json_words",
+            "pass": false,
+            "think_tokens": 6330,
+            "answer_tokens": 21,
+            "completion_tokens": 6354,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 61.925,
+            "answer_preview": "{\"words\":[\"sable\",\"sable\",\"sable\",\"sable\"],\"total_chars\":20}"
+          },
+          {
+            "case": "if_bullets",
+            "pass": true,
+            "think_tokens": 276,
+            "answer_tokens": 37,
+            "completion_tokens": 316,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 3.76,
+            "answer_preview": "- TCP uses a handshake to synchronize initial sequence numbers.\n- It confirms both sides can send and receive data reliably.\n- The exchange establishes shared s"
+          },
+          {
+            "case": "agent_debug",
+            "pass": true,
+            "think_tokens": 3006,
+            "answer_tokens": 18,
+            "completion_tokens": 3027,
+            "forced_at": null,
+            "finish_reason": "stop",
+            "wall_s": 40.501,
+            "answer_preview": "{\"bug_file\": \"cache.py\", \"cause_code\": \"CLOCK_MISMATCH\"}"
+          }
+        ]
+      },
+      "speed": {
+        "p48_nothink": {
+          "ttft_s": 5.236,
+          "wall_s": 6.599,
+          "prefill_tok_s": 923.29,
+          "decode_tok_s": 144.45,
+          "think_tokens": 0,
+          "answer_tokens": 198,
+          "usage": {
+            "prompt_tokens": 4834,
+            "completion_tokens": 198,
+            "total_tokens": 5032,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        },
+        "p48_think": {
+          "ttft_s": 5.211,
+          "wall_s": 6.017,
+          "prefill_tok_s": 935.34,
+          "decode_tok_s": 132.74,
+          "think_tokens": 65,
+          "answer_tokens": 40,
+          "usage": {
+            "prompt_tokens": 4874,
+            "completion_tokens": 108,
+            "total_tokens": 4982,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finish_reason": "stop"
+        }
+      },
+      "vram_loaded": {
+        "allocated_at_load_bytes": 15356255404,
+        "free_after_load_bytes": 1652359168,
+        "free_memory_delta_bytes": 14962262016
+      },
+      "kv_pool": {
+        "budget_bytes": 2869493760,
+        "bytes_per_token": 9216,
+        "kv_format": "hq-e8-2b",
+        "max_context_tokens": 262144,
+        "page_count": 4865,
+        "pool_bytes": 2869493760,
+        "rope_scaling": "none",
+        "token_capacity": 311360,
+        "vision_max_tokens": 4096,
+        "vision_reserved_bytes": 25600
+      },
+      "spec_summary": {
+        "requests": 20,
+        "spec_accepted": 10381,
+        "spec_drafted": 16849,
+        "spec_rounds": 2407,
+        "accept_per_round": 4.313,
+        "accept_rate": 0.6161,
+        "mean_itl_ms": 9.0
+      },
+      "loop_guard_events": 3,
+      "wsp_lines": [
+        "[ignis-wsp] loaded /home/kongpop/AI/alr-dr/wsp_artifacts/wsp_v24_fixed_mid.iwsp layers=9 rank=4 vram_bytes=1654800 scale=1.5000 relu=1 two_phase=1 p1=[1.00,1.00,1.00,0.00] p2=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #1 -> phase=2 gates=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #2 -> phase=1 gates=[1.00,1.00,1.00,0.00]",
+        "[ignis-wsp] phase_switch #3 -> phase=2 gates=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #4 -> phase=1 gates=[1.00,1.00,1.00,0.00]",
+        "[ignis-wsp] phase_switch #5 -> phase=2 gates=[0.00,0.00,0.00,0.00]",
+        "[ignis-wsp] phase_switch #6 -> phase=1 gates=[1.00,1.00,1.00,0.00]"
+      ],
+      "p48_nothink_itl_ms": 6.924,
+      "p48_nothink_acc_rnd": 6.107,
+      "p48_think_itl_ms": 7.533,
+      "p48_think_acc_rnd": 5.412
+    }
+  }
+}

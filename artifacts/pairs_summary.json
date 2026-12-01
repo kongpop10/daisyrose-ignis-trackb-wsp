@@ -1,0 +1,21 @@
+{
+  "total_pairs": 152,
+  "filter": "ratio>=1.25 & diff>=32 (or failing longer)",
+  "by_cat": {
+    "code": {
+      "n": 45,
+      "mean_chosen": 209.0,
+      "mean_rejected": 357.4
+    },
+    "if": {
+      "n": 48,
+      "mean_chosen": 218.8,
+      "mean_rejected": 366.2
+    },
+    "math": {
+      "n": 59,
+      "mean_chosen": 135.5,
+      "mean_rejected": 229.7
+    }
+  }
+}

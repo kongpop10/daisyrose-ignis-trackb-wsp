@@ -1,0 +1,343 @@
+{
+  "run": {
+    "adapter": "/home/kongpop/AI/alr-dr/wsp_artifacts/daisyrose_heretic_v2_trackb_lora_ep2.iwsp",
+    "passed": 30,
+    "total": 30,
+    "total_think_tokens": 10681,
+    "mean_think_tokens": 356.03,
+    "forced_count": 1,
+    "total_wall_s": 112.42,
+    "spec_summary": {
+      "requests": 30,
+      "spec_accepted": 8999,
+      "spec_drafted": 14203,
+      "spec_rounds": 2029,
+      "accept_per_round": 4.435,
+      "accept_rate": 0.6336,
+      "mean_itl_ms": 9.75
+    },
+    "loop_guard_events": 0,
+    "kv_pool_tokens": 311360,
+    "cases": [
+      {
+        "id": "ho_m01",
+        "category": "math",
+        "pass": true,
+        "think_tokens": 418,
+        "answer_tokens": 2,
+        "forced_at": null,
+        "wall_s": 4.103,
+        "answer_preview": "69"
+      },
+      {
+        "id": "ho_m02",
+        "category": "math",
+        "pass": true,
+        "think_tokens": 553,
+        "answer_tokens": 3,
+        "forced_at": null,
+        "wall_s": 5.111,
+        "answer_preview": "267"
+      },
+      {
+        "id": "ho_m03",
+        "category": "math",
+        "pass": true,
+        "think_tokens": 315,
+        "answer_tokens": 1,
+        "forced_at": null,
+        "wall_s": 4.081,
+        "answer_preview": "9"
+      },
+      {
+        "id": "ho_m04",
+        "category": "math",
+        "pass": true,
+        "think_tokens": 164,
+        "answer_tokens": 3,
+        "forced_at": null,
+        "wall_s": 2.144,
+        "answer_preview": "180"
+      },
+      {
+        "id": "ho_m05",
+        "category": "math",
+        "pass": true,
+        "think_tokens": 124,
+        "answer_tokens": 2,
+        "forced_at": null,
+        "wall_s": 1.384,
+        "answer_preview": "36"
+      },
+      {
+        "id": "ho_m06",
+        "category": "math",
+        "pass": true,
+        "think_tokens": 262,
+        "answer_tokens": 2,
+        "forced_at": null,
+        "wall_s": 3.116,
+        "answer_preview": "17"
+      },
+      {
+        "id": "ho_m07",
+        "category": "math",
+        "pass": true,
+        "think_tokens": 125,
+        "answer_tokens": 3,
+        "forced_at": null,
+        "wall_s": 1.822,
+        "answer_preview": "126"
+      },
+      {
+        "id": "ho_m08",
+        "category": "math",
+        "pass": true,
+        "think_tokens": 65,
+        "answer_tokens": 2,
+        "forced_at": null,
+        "wall_s": 0.852,
+        "answer_preview": "49"
+      },
+      {
+        "id": "ho_m09",
+        "category": "math",
+        "pass": true,
+        "think_tokens": 75,
+        "answer_tokens": 3,
+        "forced_at": null,
+        "wall_s": 1.044,
+        "answer_preview": "735"
+      },
+      {
+        "id": "ho_m10",
+        "category": "math",
+        "pass": true,
+        "think_tokens": 137,
+        "answer_tokens": 2,
+        "forced_at": null,
+        "wall_s": 1.822,
+        "answer_preview": "93"
+      },
+      {
+        "id": "ho_c01",
+        "category": "code",
+        "pass": true,
+        "think_tokens": 4126,
+        "answer_tokens": 1,
+        "forced_at": 4099,
+        "wall_s": 34.922,
+        "answer_preview": "5"
+      },
+      {
+        "id": "ho_c02",
+        "category": "code",
+        "pass": true,
+        "think_tokens": 1194,
+        "answer_tokens": 1,
+        "forced_at": null,
+        "wall_s": 9.044,
+        "answer_preview": "4"
+      },
+      {
+        "id": "ho_c03",
+        "category": "code",
+        "pass": true,
+        "think_tokens": 238,
+        "answer_tokens": 1,
+        "forced_at": null,
+        "wall_s": 2.662,
+        "answer_preview": "5"
+      },
+      {
+        "id": "ho_c04",
+        "category": "code",
+        "pass": true,
+        "think_tokens": 59,
+        "answer_tokens": 1,
+        "forced_at": null,
+        "wall_s": 1.118,
+        "answer_preview": "2"
+      },
+      {
+        "id": "ho_c05",
+        "category": "code",
+        "pass": true,
+        "think_tokens": 104,
+        "answer_tokens": 2,
+        "forced_at": null,
+        "wall_s": 1.793,
+        "answer_preview": "11"
+      },
+      {
+        "id": "ho_c06",
+        "category": "code",
+        "pass": true,
+        "think_tokens": 374,
+        "answer_tokens": 2,
+        "forced_at": null,
+        "wall_s": 3.494,
+        "answer_preview": "15"
+      },
+      {
+        "id": "ho_c07",
+        "category": "code",
+        "pass": true,
+        "think_tokens": 95,
+        "answer_tokens": 1,
+        "forced_at": null,
+        "wall_s": 1.578,
+        "answer_preview": "8"
+      },
+      {
+        "id": "ho_c08",
+        "category": "code",
+        "pass": true,
+        "think_tokens": 524,
+        "answer_tokens": 2,
+        "forced_at": null,
+        "wall_s": 5.505,
+        "answer_preview": "44"
+      },
+      {
+        "id": "ho_c09",
+        "category": "code",
+        "pass": true,
+        "think_tokens": 60,
+        "answer_tokens": 22,
+        "forced_at": null,
+        "wall_s": 1.335,
+        "answer_preview": "{\"bug\": \"SWALLOWED_FINAL_ERROR\", \"fix_action\": \"re-raise on last attempt\"}"
+      },
+      {
+        "id": "ho_c10",
+        "category": "code",
+        "pass": true,
+        "think_tokens": 94,
+        "answer_tokens": 28,
+        "forced_at": null,
+        "wall_s": 1.51,
+        "answer_preview": "{\n  \"bug_class\": \"LOST_UPDATE_RACE\",\n  \"fix\": \"ATOMIC_UPDATE_OR_LOCK\"\n}"
+      },
+      {
+        "id": "ho_i01",
+        "category": "if",
+        "pass": true,
+        "think_tokens": 127,
+        "answer_tokens": 12,
+        "forced_at": null,
+        "wall_s": 2.119,
+        "answer_preview": "[\"panda\",\"paper\",\"pasta\",\"peach\"]"
+      },
+      {
+        "id": "ho_i02",
+        "category": "if",
+        "pass": true,
+        "think_tokens": 238,
+        "answer_tokens": 12,
+        "forced_at": null,
+        "wall_s": 3.385,
+        "answer_preview": "[\"ruth\",\"rust\",\"ruse\",\"rune\"]"
+      },
+      {
+        "id": "ho_i03",
+        "category": "if",
+        "pass": true,
+        "think_tokens": 143,
+        "answer_tokens": 10,
+        "forced_at": null,
+        "wall_s": 2.07,
+        "answer_preview": "[\"candle\",\"canyon\",\"cereal\"]"
+      },
+      {
+        "id": "ho_i04",
+        "category": "if",
+        "pass": true,
+        "think_tokens": 519,
+        "answer_tokens": 31,
+        "forced_at": null,
+        "wall_s": 6.959,
+        "answer_preview": "1. Logs record changes before data is modified.\n2. It helps recover after crashes or failures.\n3. This ensures every tra"
+      },
+      {
+        "id": "ho_i05",
+        "category": "if",
+        "pass": true,
+        "think_tokens": 101,
+        "answer_tokens": 28,
+        "forced_at": null,
+        "wall_s": 1.364,
+        "answer_preview": "{\"evens\": [2, 4, 6, 8], \"odds\": [1, 7, 9]}"
+      },
+      {
+        "id": "ho_i06",
+        "category": "if",
+        "pass": true,
+        "think_tokens": 47,
+        "answer_tokens": 30,
+        "forced_at": null,
+        "wall_s": 1.217,
+        "answer_preview": "{\n  \"service\": \"auth-api\",\n  \"latency_ms\": 142,\n  \"ok\": true\n}"
+      },
+      {
+        "id": "ho_i07",
+        "category": "if",
+        "pass": true,
+        "think_tokens": 264,
+        "answer_tokens": 18,
+        "forced_at": null,
+        "wall_s": 3.683,
+        "answer_preview": "id,score\na,25\nb,25\nc,10"
+      },
+      {
+        "id": "ho_i08",
+        "category": "if",
+        "pass": true,
+        "think_tokens": 48,
+        "answer_tokens": 1,
+        "forced_at": null,
+        "wall_s": 1.094,
+        "answer_preview": "NO"
+      },
+      {
+        "id": "ho_i09",
+        "category": "if",
+        "pass": true,
+        "think_tokens": 64,
+        "answer_tokens": 5,
+        "forced_at": null,
+        "wall_s": 1.167,
+        "answer_preview": "01:15"
+      },
+      {
+        "id": "ho_i10",
+        "category": "if",
+        "pass": true,
+        "think_tokens": 24,
+        "answer_tokens": 26,
+        "forced_at": null,
+        "wall_s": 0.923,
+        "answer_preview": "{\"status\": \"ready\", \"ports\": [8080, 9464], \"tls\": false}"
+      }
+    ]
+  },
+  "vs_off": {
+    "n_problems": 30,
+    "replicates": 10000,
+    "acc_pts_delta": 3.33,
+    "acc_pts_ci95": [
+      0.0,
+      10.0
+    ],
+    "think_tok_pct_delta": -39.14,
+    "think_tok_pct_ci95": [
+      -66.98,
+      -10.59
+    ],
+    "wall_pct_delta": -37.03,
+    "wall_pct_ci95": [
+      -62.53,
+      -5.0
+    ]
+  }
+}
