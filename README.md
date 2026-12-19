@@ -1,10 +1,77 @@
+---
+license: apache-2.0
+base_model: kelsey1337/DaisyRose-27B-Heretic-v2
+library_name: ignis
+tags:
+  - daisyrose
+  - ignis
+  - lora
+  - adapter
+  - bf16
+  - think-only
+  - qwen3.8
+pipeline_tag: text-generation
+---
+
 # Track B `<think>`-Only BF16 LoRA for DaisyRose-27B on Ignis (16 GB VRAM)
 
 **Cut `<think>` reasoning tokens by 39.1% and wall-clock latency by 1.59× on 3bpw Trellis DaisyRose-27B — reaching 30/30 (100%) on unseen held-out tasks while keeping non-thinking, final answers, 256K context, DFlash2 speculative decoding, host-resident vision, and Heretic V2 decensoring 100% stock.**
 
-This repository contains the complete research progression, quantization-survival proof, CUDA kernel patch for Ignis v0.9.6, Colab training notebook, pre-trained **`5.77 MB` BF16 `.iwsp` adapter**, norm-matched random control, on-policy preference dataset, and raw benchmark JSONs (including our honest negative result on gradient-free linear WSP before switching to gradient-trained Track B LoRA).
+This repository contains the complete research progression, quantization-survival proof, CUDA kernel patches for Ignis v0.11.2 and v0.9.6, Colab training notebook, pre-trained **`5.77 MB` BF16 `.iwsp` adapter**, norm-matched random control, on-policy preference dataset, and raw benchmark JSONs (including our honest negative result on gradient-free linear WSP before switching to gradient-trained Track B LoRA).
 
 ---
+
+## Download and use
+
+Hugging Face: `Kongpop10/DaisyRose-27B-Heretic-v2-TrackB-ThinkLoRA-Ignis`
+GitHub: `kongpop10/daisyrose-ignis-trackb-wsp`
+
+You need three parts:
+
+1. **Base model pack** — an Ignis Trellis 3bpw `.ninfer` pack of
+   `kelsey1337/DaisyRose-27B-Heretic-v2`. Build recipe and manifests: [`pack/`](pack/).
+   The 13.4 GB pack itself is not in this repo by default (see `pack/README.md`).
+2. **Patched Ignis engine** — apply the patch for your Ignis version, see [`ignis-patch/`](ignis-patch/).
+   Current: v0.11.2. Original: v0.9.6.
+3. **Adapter** — `artifacts/daisyrose_heretic_v2_trackb_lora_ep2.iwsp` (5,767,832 bytes).
+
+BF16 base weights: `kelsey1337/DaisyRose-27B-Heretic-v2` (GGUF: `kelsey1337/DaisyRose-27B-Heretic-v2-GGUF`).
+Original base: `RadixArk/DaisyRose-27B`. Heretic decensoring: trial #91, KL 0.0715, 0/100 trimmed-keyword refusals.
+
+### Serve with the adapter (Ignis, RTX 5060 Ti 16 GB reference)
+
+```bash
+export IGNIS_WSP_ADAPTER="$PWD/artifacts/daisyrose_heretic_v2_trackb_lora_ep2.iwsp"
+export IGNIS_WSP_SCALE=2.5
+export IGNIS_WSP_RELU=0
+export IGNIS_WSP_TWO_PHASE=1
+export IGNIS_WSP_GATES=1,1,1,1
+export IGNIS_WSP_PHASE2_GATES=0,0,0,0
+
+./ignis-server --model-artifact daisyrose-heretic-v2-trellis-3bpw.ninfer \
+  --model-id daisyrose-heretic-v2-27b-ignis-16g \
+  --server-bind 127.0.0.1:8080 --profile rtx50-16gb \
+  --model-max-context 262144 --spec-backend dflash2 \
+  --spec-draft-tokens 7 --spec-decode-lanes 2 --model-idle-unload 0 --download-enabled false
+```
+
+Phase 1 gates fire only inside `<think>`. Phase 2 gates are all zero, so final answers stay stock.
+Unset `IGNIS_WSP_ADAPTER` for bit-identical stock behaviour. Full env table and `.iwsp` wire format: [`ignis-patch/README.md`](ignis-patch/README.md).
+
+### Verify the download
+
+```
+46c550957b603f4e...  artifacts/daisyrose_heretic_v2_trackb_lora_ep2.iwsp
+a6f36a4624ec78dd...  artifacts/rand_trackb_lora_ep2.iwsp   (norm-matched random control, for reproduction)
+031469f7a040fbea...  artifacts/pairs.jsonl                (152 on-policy preference pairs)
+```
+Full SHA-256 values: [`SHA256SUMS`](SHA256SUMS). Run `sha256sum -c SHA256SUMS` after download.
+
+### Limits
+
+- Ignis + Trellis `.ninfer` pack required. Not a PEFT/transformers adapter; `.iwsp` loads only in patched Ignis.
+- Geometry fixed: rank 4, hidden 5120, inter 17408, 32 layers (28..62 excluding DFlash2 taps 33, 47, 61 and layer 63).
+- Base checkpoint is an abliterated (decensored) model. Do not feed untrusted input with live credentials or unsandboxed shell access.
 
 ## Headline Results (`daisyrose_heretic_v2_trackb_lora_ep2.iwsp`, `scale=2.5`)
 

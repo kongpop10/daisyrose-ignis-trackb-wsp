@@ -1,8 +1,28 @@
 # Ignis v0.9.6 Track B WSP / `<think>`-Only BF16 LoRA Patch
 
-Minimal C++/CUDA patch against **Ignis v0.9.6** (base commit `ad81d52`) adding a CUDA-graph-compatible, dynamically phase-gated BF16 low-rank (`rank <= 4`) side-branch on Trellis `mlp.down` layers with **zero Rust changes**.
+Minimal C++/CUDA patch against **Ignis v0.11.2** (`88cf671`, recommended) and **v0.9.6** (`ad81d52`) adding a CUDA-graph-compatible, dynamically phase-gated BF16 low-rank (`rank <= 4`) side-branch on Trellis `mlp.down` layers with **zero Rust changes**.
 
-## Diff Summary
+## Two variants
+
+| Ignis base | Patch | Sources |
+|---|---|---|
+| **v0.11.2** (`88cf671`) — current | `ignis-v0.11.2-trackb-wsp.patch` | `kernel-v0.11.2/src/wsp_adapter.{h,cu}` |
+| v0.9.6 (`ad81d52`) — original | `ignis-v0.9.6-trackb-wsp.patch` | `kernel/src/wsp_adapter.{h,cu}` |
+
+### v0.11.2 variant
+
+`+159 / -4` lines across 5 files, plus 2 new files (653 lines).
+Extra file vs v0.9.6: `decode_graph.cu` wires the adapter into the captured decode graph.
+The v0.9.6 `kernel/build.sh` change is not needed. Env vars and `.iwsp` format below are identical.
+
+```bash
+cd /path/to/ignis && git checkout 88cf671
+git apply /path/to/daisyrose-ignis-trackb-wsp/ignis-patch/ignis-v0.11.2-trackb-wsp.patch
+cp /path/to/daisyrose-ignis-trackb-wsp/ignis-patch/kernel-v0.11.2/src/wsp_adapter.{h,cu} kernel/src/
+cargo build --release --target x86_64-unknown-linux-gnu -p ignis-server --features cuda
+```
+
+## v0.9.6 Diff Summary
 
 - **Modified (5 files, `+49 / -1` lines):**
   - `kernel/src/model_internal.h` — adds `WspAdapter` state struct to `ignis_model`
