@@ -13,11 +13,29 @@ tags:
 pipeline_tag: text-generation
 ---
 
-# Track B `<think>`-Only BF16 LoRA for DaisyRose-27B on Ignis (16 GB VRAM)
+# DaisyRose `<think>`-Only Micro-LoRA for Ignis (16 GB VRAM)
 
-**Cut `<think>` reasoning tokens by 39.1% and wall-clock latency by 1.59× on 3bpw Trellis DaisyRose-27B — reaching 30/30 (100%) on unseen held-out tasks while keeping non-thinking, final answers, 256K context, DFlash2 speculative decoding, host-resident vision, and Heretic V2 decensoring 100% stock.**
+**Cut wasted reasoning, keep the answer: a 5.8 MB adapter cuts DaisyRose reasoning tokens by 39% and latency by 1.59× on a 16 GB GPU, while leaving final answers stock.**
 
-This repository contains the complete research progression, quantization-survival proof, CUDA kernel patches for Ignis v0.11.2 and v0.9.6, Colab training notebook, pre-trained **`5.77 MB` BF16 `.iwsp` adapter**, norm-matched random control, on-policy preference dataset, and raw benchmark JSONs (including our honest negative result on gradient-free linear WSP before switching to gradient-trained Track B LoRA).
+Internal codename: **Track B**. Public name above describes what it does. "Track B" meant only "second approach" in our lab notes — there is no separate public Track A to download.
+
+## What it is, in 30 seconds
+
+1. Stock DaisyRose spends many tokens inside `<think>`. Answer quality does not rise equally.
+2. Static weight edits did not survive 3bpw quantisation, and a gradient-free version failed unseen tests.
+3. This adapter is a tiny trained side-branch. It is active only inside `<think>`, and switches off at `</think>`.
+4. Final answers, non-thinking mode, 256K context, DFlash2, and vision stay stock.
+
+Proof below includes a norm-matched random control and an honest HumanEval result (159/164 vs 161/164 stock, difference not significant). Negative results are kept in `results/` — they explain why this design exists.
+
+Plain-language glossary:
+
+- **Micro-LoRA / side-branch** — small add-on weights beside frozen base weights. Base model files do not change.
+- **WSP** — our name for the side-branch method (**W**eight-**S**pace **P**rogramming). Env vars start with `IGNIS_WSP_`.
+- **`.iwsp`** — binary file format Ignis loads the adapter from.
+- **Trellis 3bpw pack** — quantized Ignis model file (`.ninfer`, ~3 bits/weight) the adapter was trained against.
+
+This repository contains the full research record, quantization-survival proof, CUDA kernel patches for Ignis v0.11.2 and v0.9.6, Colab training notebook, pre-trained **`5.77 MB` BF16 `.iwsp` adapter**, norm-matched random control, on-policy preference dataset, and raw benchmark JSONs.
 
 ---
 
@@ -73,11 +91,22 @@ Full SHA-256 values: [`SHA256SUMS`](SHA256SUMS). Run `sha256sum -c SHA256SUMS` a
 - Geometry fixed: rank 4, hidden 5120, inter 17408, 32 layers (28..62 excluding DFlash2 taps 33, 47, 61 and layer 63).
 - Base checkpoint is an abliterated (decensored) model. Do not feed untrusted input with live credentials or unsandboxed shell access.
 
+### FAQ
+
+- **Does it change final answers?** No by design. Phase-2 gates are zero, so post-`</think>` and non-thinking output use stock weights.
+- **Is this a normal LoRA I can load in transformers/PEFT?** No. It is a rank-4 BF16 side-branch in a custom `.iwsp` format that only patched Ignis loads. Training starts from PEFT weights — see `scripts/peft_to_iwsp.py`.
+- **Why not bake it into the model?** At 3bpw Trellis quantisation, subtle baked edits were erased (Step 2, `docs/FINDINGS.md`). A runtime side-branch survives quantisation and can be switched off.
+- **What GPU is required?** Reference results: RTX 5060 Ti 16 GB (SM120a). Adapter adds 5.8 MB VRAM and loses 0 KV tokens.
+
+### Report a failure (helps everyone)
+
+Open a GitHub issue with: exact prompt, `<think>` tokens with adapter off and on, GPU + VRAM, Ignis version/commit, patch variant used (v0.11.2 / v0.9.6), and `IGNIS_WSP_*` values. Token counts matter more than impressions.
+
 ## Headline Results (`daisyrose_heretic_v2_trackb_lora_ep2.iwsp`, `scale=2.5`)
 
 Evaluated on an **RTX 5060 Ti 16 GB (SM120a, TB3 PCIe Gen3 x4 eGPU)** running **Ignis v0.9.6** (`rtx50-16gb`, 256K `hq-e8-2b` KV pool, DFlash2 `draft_tokens=7`, `lanes=2`) over `DaisyRose-27B-Heretic-v2` packed at 3.00 bpw Trellis (`daisyrose-heretic-v2-trellis-3bpw.ninfer`). All held-out comparisons use **10,000-replicate paired bootstrap** on **30 strictly unseen tasks** (10 math / 10 code / 10 instruction-following).
 
-| Metric | Baseline (`off`) | Norm-Matched Random Control (`rand@2.5`) | **Track B LoRA (`ep2@2.5`)** | **Delta vs `off` (95% CI)** | **Delta vs `rand` (95% CI)** |
+| Metric | Baseline (`off`) | Norm-Matched Random Control (`rand@2.5`) | **Micro-LoRA (`ep2@2.5`)** | **Delta vs `off` (95% CI)** | **Delta vs `rand` (95% CI)** |
 |---|---:|---:|---:|---:|---:|
 | **Held-Out 30 Accuracy** | 29/30 (96.7%) | 28/30 (93.3%) | **30/30 (100.0%)** | **+3.33 pts** `[0.0, +10.0]` | **+6.67 pts** `[0.0, +16.67]` |
 | **Held-Out 30 `<think>` Tokens** | 17,549 | 19,223 | **10,681** | **−39.14%** `[-66.98%, -10.59%]` | **−44.44%** `[-71.13%, -13.71%]` |
