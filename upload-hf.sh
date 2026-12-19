@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 REPO="${HF_REPO:-Kongpop10/DaisyRose-27B-Heretic-v2-TrackB-ThinkLoRA-Ignis}"
 [ "${DRY_RUN:-0}" = "1" ] && DRY=echo || DRY=""
 
-$DRY hf repo create "$REPO" --repo-type model --exist_ok
+$DRY hf repo create "$REPO" --repo-type model --exist-ok
 # Upload the whole tree except git metadata. README.md carries the HF frontmatter;
 # no second copy of the artifacts is kept, so GitHub and HF never drift.
 $DRY hf upload "$REPO" . . --exclude "*.lock" --exclude ".git/*"
